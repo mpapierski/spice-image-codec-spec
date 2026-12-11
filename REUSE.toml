@@ -19,7 +19,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 # Code written for this project, with its notes and results: MIT or Apache-2.0, at the user's option.
 [[annotations]]
 path = [
-  "Makefile", ".gitignore", ".gitattributes", "spec/pdf/**", "tools/**", "research/**", "cleanroom/quic/tools/**",
+  "Makefile", ".gitignore", ".gitattributes", ".github/**", "spec/pdf/**", "tools/**", "research/**", "cleanroom/quic/tools/**",
   "harness/build.sh", "harness/lz/build.sh", "harness/lz/gen_corpus.py", "harness/glz/build.sh", "harness/glz/gen_corpus.py", "harness/gen_corpus.py", "harness/probe_container.py",
 ]
 precedence = "override"

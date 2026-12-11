@@ -1,0 +1,92 @@
+# Builds the PDFs of the three specifications with `make pdf`. On main, each specification draft
+# that has no release yet gets one: tag <format>-draft-<n> (for example quic-draft-0.14), with its
+# PDF, the change note of that draft, and the SHA-256 of the source and of the PDF.
+#
+# Ubuntu 24.04 has the same pandoc and TeX Live releases as the editor's machine (pandoc 3.1,
+# TeX Live 2023). Menlo is a macOS font, so the PDFs use DejaVu Sans Mono, the font Menlo is
+# derived from. Actions are pinned by commit.
+
+name: Specification PDFs
+
+on:
+  push:
+    branches: [main]
+    paths: ["spec/**", "Makefile", ".github/workflows/pdf.yml"]
+  pull_request:
+    paths: ["spec/**", "Makefile", ".github/workflows/pdf.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install pandoc, XeLaTeX and the fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends make pandoc texlive-xetex \
+            texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
+            fonts-lmodern fonts-stix fonts-dejavu-core
+
+      - name: Build the PDFs
+        run: make pdf MONOFONT='DejaVu Sans Mono'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: specification-pdfs
+          path: build/*.pdf
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: specification-pdfs
+          path: build
+
+      - name: Release each draft that has no release yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for format in quic lz glz; do
+            md="spec/${format}-decoder-spec.md"
+            draft=$(sed -nE '1,10s/^Draft ([0-9]+\.[0-9]+), .*/\1/p' "$md" | head -n 1)
+            test -n "$draft" || { echo "$md: no 'Draft <n>, <date>.' line"; exit 1; }
+            tag="${format}-draft-${draft}"
+            if gh release view "$tag" > /dev/null 2>&1; then
+              echo "$tag: already released"
+              continue
+            fi
+            pdf="build/${format}-decoder-spec-draft-${draft}.pdf"
+            cp "build/${format}-decoder-spec.pdf" "$pdf"
+            {
+              # The change note of this draft: the first "Changes from draft" paragraph.
+              awk '/^Changes from draft /{p=1} p && /^$/{exit} p' "$md"
+              echo
+              echo "Built from \`$md\` at commit ${GITHUB_SHA}."
+              echo
+              echo '| File | SHA-256 |'
+              echo '|---|---|'
+              echo "| \`$md\` | \`$(sha256sum "$md" | cut -d ' ' -f 1)\` |"
+              echo "| \`$(basename "$pdf")\` | \`$(sha256sum "$pdf" | cut -d ' ' -f 1)\` |"
+            } > notes.md
+            name=$(echo "$format" | tr '[:lower:]' '[:upper:]')
+            gh release create "$tag" "$pdf" --target "$GITHUB_SHA" \
+              --title "$name decoder specification, draft $draft" --notes-file notes.md
+          done

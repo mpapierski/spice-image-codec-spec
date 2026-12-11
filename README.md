@@ -150,6 +150,11 @@ Run `make` from the project folder for the list. The main targets:
 Everything is written to `build/`, which no hash list covers. The checks remove the `__pycache__`
 folders Python creates, so the clean-room packages stay as they were handed over.
 
+**Releases.** On every push to `main` that changes `spec/`, `.github/workflows/pdf.yml` builds the
+three PDFs on Ubuntu 24.04, with DejaVu Sans Mono in place of Menlo. Each specification draft that
+has no release yet gets one, tagged `<format>-draft-<n>` (for example `quic-draft-0.14`), with its
+PDF, the change note of that draft, and the SHA-256 of the source and of the PDF.
+
 ## Pinned sources and file hashes
 
 Every external work is pinned by the SHA-256 of the exact files read, and by commit and git blob id
@@ -188,7 +193,7 @@ move changed no file in a package, so every hash above still holds.
 After you change a file the project list covers, regenerate it with `make sums`, or by hand:
 
 ```bash
-find Makefile .gitignore .gitattributes README.md REUSE.toml CITATION.cff LICENSES spice-quic-notes.md spice-lz-notes.md spice-glz-notes.md spec corpus tools harness research cleanroom/quic/SHA256SUMS cleanroom/quic/SPEC-QUESTIONS.md cleanroom/quic/quic-py cleanroom/lz/SHA256SUMS cleanroom/lz/SPEC-QUESTIONS.md cleanroom/lz/lz-py cleanroom/glz/SHA256SUMS cleanroom/glz/SPEC-QUESTIONS.md cleanroom/glz/glz-py -type f ! -name .DS_Store ! -path '*/__pycache__/*' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS
+find Makefile .gitignore .gitattributes .github README.md REUSE.toml CITATION.cff LICENSES spice-quic-notes.md spice-lz-notes.md spice-glz-notes.md spec corpus tools harness research cleanroom/quic/SHA256SUMS cleanroom/quic/SPEC-QUESTIONS.md cleanroom/quic/quic-py cleanroom/lz/SHA256SUMS cleanroom/lz/SPEC-QUESTIONS.md cleanroom/lz/lz-py cleanroom/glz/SHA256SUMS cleanroom/glz/SPEC-QUESTIONS.md cleanroom/glz/glz-py -type f ! -name .DS_Store ! -path '*/__pycache__/*' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS
 ```
 
 If a package ever has to change, regenerate its list first, without its decoder and its
