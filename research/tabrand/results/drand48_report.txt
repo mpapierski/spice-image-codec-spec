@@ -1,0 +1,3 @@
+hits (output, table index): [(204, 29), (423, 208), (666, 30), (714, 94), (804, 61), (94129, 127)]
+hits in the first 200000 outputs: 6, chance level 3.1
+P(>= 5 hits) per seed and mode: 7.66e-12; expected reports over 2^32 seeds and 3 modes: 0.099

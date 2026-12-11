@@ -1,0 +1,113 @@
+# Licence of every file in this repository, in the format of the REUSE specification
+# (https://reuse.software/spec-3.3/). The licence texts are in LICENSES/. The README's
+# "Licences" section says the same in prose.
+version = 1
+
+# The specification, notes, corpus and traces: CC BY 4.0. The specification names who is to be
+# credited (its "Editor and credits" section).
+[[annotations]]
+path = [
+  "README.md", "spice-quic-notes.md", "spice-lz-notes.md", "spice-glz-notes.md", "CITATION.cff", "REUSE.toml",
+  "SHA256SUMS", "spec/**", "corpus/**",
+  "cleanroom/quic/README.md", "cleanroom/quic/SHA256SUMS", "cleanroom/quic/SPEC-QUESTIONS.md",
+  "cleanroom/quic/spec/**", "cleanroom/quic/corpus/**", "cleanroom/quic/traces/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Michał Papierski (editor)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Code written for this project, with its notes and results: MIT or Apache-2.0, at the user's option.
+[[annotations]]
+path = [
+  "Makefile", ".gitignore", ".gitattributes", "spec/pdf/**", "tools/**", "research/**", "cleanroom/quic/tools/**",
+  "harness/build.sh", "harness/lz/build.sh", "harness/lz/gen_corpus.py", "harness/glz/build.sh", "harness/glz/gen_corpus.py", "harness/gen_corpus.py", "harness/probe_container.py",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Michał Papierski"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+# The QUIC clean-room decoder.
+[[annotations]]
+path = "cleanroom/quic/quic-py/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The quic-py authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+# The LZ clean-room package: its documents, spec copy and corpus copy (CC BY 4.0), its checker
+# (MIT OR Apache-2.0), the decoder written in it, and the reference binaries (LGPL, below).
+[[annotations]]
+path = [
+  "cleanroom/lz/README.md", "cleanroom/lz/SHA256SUMS", "cleanroom/lz/SPEC-QUESTIONS.md",
+  "cleanroom/lz/spec/**", "cleanroom/lz/corpus/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Michał Papierski (editor)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "cleanroom/lz/tools/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Michał Papierski"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/lz/lz-py/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The lz-py authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/lz/bin/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Michał Papierski", "Red Hat, Inc. and the SPICE project contributors"]
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
+# The GLZ clean-room package: its documents, spec copies and corpus copy (CC BY 4.0), its checker
+# (MIT OR Apache-2.0), the decoder written in it, and the reference binaries (LGPL).
+[[annotations]]
+path = [
+  "cleanroom/glz/README.md", "cleanroom/glz/SHA256SUMS", "cleanroom/glz/SPEC-QUESTIONS.md",
+  "cleanroom/glz/spec/**", "cleanroom/glz/corpus/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Michał Papierski (editor)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "cleanroom/glz/tools/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Michał Papierski"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/glz/glz-py/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The glz-py authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/glz/bin/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Michał Papierski", "Red Hat, Inc. and the SPICE project contributors"]
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
+# The reference side: code that is, contains or links spice-common's LGPL code, and the binaries
+# built from it. Source: harness/ and harness/spice-common/.
+[[annotations]]
+path = ["harness/quicref.c", "harness/spice_log_stub.c", "harness/instrument.py", "harness/README.md", "harness/lz/lzref.c", "harness/lz/stub/**", "harness/glz/glzref.c", "harness/glz/stub/**", "cleanroom/quic/bin/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Michał Papierski", "Red Hat, Inc. and the SPICE project contributors"]
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
+[[annotations]]
+path = "harness/spice-common/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["Red Hat, Inc. and the SPICE project contributors", "Free Software Foundation, Inc. (common/verify.h)"]
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
+# Pinned copies of the SPICE server's GLZ encoder and spice-gtk's GLZ decoder.
+[[annotations]]
+path = ["harness/spice-server/**", "harness/spice-gtk/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Red Hat, Inc. and the SPICE project contributors"
+SPDX-License-Identifier = "LGPL-2.1-or-later"

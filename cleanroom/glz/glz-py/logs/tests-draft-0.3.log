@@ -1,0 +1,84 @@
+# glz-py unit tests, on a Mac (Darwin 27.0.0 arm64), Python 3.14.7
+# started 2026-12-10T10:13:18Z
+# glz-py/glzdec.py sha256 090adbec7e071a7118b87f86619bb04abf010734d203937a83113e8d005ca80d
+# command (in glz-py/): python3 -B -m unittest discover -s tests -v
+
+test_corpus (test_corpus.CorpusTests.test_corpus) ... ok
+test_fields (test_header_payload.HeaderTests.test_fields) ... ok
+test_rule1_truncated (test_header_payload.HeaderTests.test_rule1_truncated) ... ok
+test_rule2_magic (test_header_payload.HeaderTests.test_rule2_magic) ... ok
+test_rule3_version (test_header_payload.HeaderTests.test_rule3_version) ... ok
+test_rule4_type (test_header_payload.HeaderTests.test_rule4_type) ... ok
+test_rule5_order (test_header_payload.HeaderTests.test_rule5_order) ... ok
+test_rule6_empty (test_header_payload.HeaderTests.test_rule6_empty) ... ok
+test_rules7_8_stride (test_header_payload.HeaderTests.test_rules7_8_stride) ... ok
+test_units (test_header_payload.HeaderTests.test_units) ... ok
+test_literal_past_end (test_header_payload.LiteralTests.test_literal_past_end) ... ok
+test_long_literals (test_header_payload.LiteralTests.test_long_literals) ... ok
+test_rgba_two_passes (test_header_payload.LiteralTests.test_rgba_two_passes) ... ok
+test_trailing (test_header_payload.LiteralTests.test_trailing) ... ok
+test_truncated (test_header_payload.LiteralTests.test_truncated) ... ok
+test_units_of_each_type (test_header_payload.LiteralTests.test_units_of_each_type) ... ok
+test_alpha_pass_counts_its_own_units (test_header_payload.MatchTests.test_alpha_pass_counts_its_own_units) ... ok
+test_every_form_of_one_match_decodes_the_same (test_header_payload.MatchTests.test_every_form_of_one_match_decodes_the_same) ... ok
+test_far_offsets_within_image (test_header_payload.MatchTests.test_far_offsets_within_image) ... ok
+test_huge_length_does_not_wrap (test_header_payload.MatchTests.test_huge_length_does_not_wrap) ... ok
+test_length_bias_per_unit_size (test_header_payload.MatchTests.test_length_bias_per_unit_size) ... ok
+test_length_extension (test_header_payload.MatchTests.test_length_extension) ... ok
+test_match_before_start (test_header_payload.MatchTests.test_match_before_start) ... ok
+test_match_past_end (test_header_payload.MatchTests.test_match_past_end) ... ok
+test_overlapping_copies (test_header_payload.MatchTests.test_overlapping_copies) ... ok
+test_truncated_match (test_header_payload.MatchTests.test_truncated_match) ... ok
+test_base (test_output_cli.CommandLineTests.test_base) ... ok
+test_base_rules (test_output_cli.CommandLineTests.test_base_rules) ... ok
+test_errors_in_the_request (test_output_cli.CommandLineTests.test_errors_in_the_request) ... ok
+test_session (test_output_cli.CommandLineTests.test_session) ... ok
+test_usage_and_io_errors (test_output_cli.CommandLineTests.test_usage_and_io_errors) ... ok
+test_waiting_until_the_end (test_output_cli.CommandLineTests.test_waiting_until_the_end) ... ok
+test_pairs_not_offered (test_output_cli.OutputTests.test_pairs_not_offered) ... ok
+test_palette_needs_two_entries (test_output_cli.OutputTests.test_palette_needs_two_entries) ... ok
+test_palette_rows_keep_their_padding (test_output_cli.OutputTests.test_palette_rows_keep_their_padding) ... ok
+test_palette_types (test_output_cli.OutputTests.test_palette_types) ... ok
+test_rgb16 (test_output_cli.OutputTests.test_rgb16) ... ok
+test_rgb24_rgb32_rgba_xxxa_a8 (test_output_cli.OutputTests.test_rgb24_rgb32_rgba_xxxa_a8) ... ok
+test_check_order_in_3_5 (test_session.CopyFromAnotherImageTests.test_check_order_in_3_5) ... ok
+test_copy_units (test_session.CopyFromAnotherImageTests.test_copy_units) ... ok
+test_far_image_distance (test_session.CopyFromAnotherImageTests.test_far_image_distance) ... ok
+test_palette_copies_are_of_units (test_session.CopyFromAnotherImageTests.test_palette_copies_are_of_units) ... ok
+test_ref_distance (test_session.CopyFromAnotherImageTests.test_ref_distance) ... ok
+test_ref_missing_from_failed_image (test_session.CopyFromAnotherImageTests.test_ref_missing_from_failed_image) ... ok
+test_ref_past_end (test_session.CopyFromAnotherImageTests.test_ref_past_end) ... ok
+test_ref_released (test_session.CopyFromAnotherImageTests.test_ref_released) ... ok
+test_ref_type (test_session.CopyFromAnotherImageTests.test_ref_type) ... ok
+test_release_bound_uses_the_new_mark (test_session.CopyFromAnotherImageTests.test_release_bound_uses_the_new_mark) ... ok
+test_rgba_passes_copy_from_their_own_pass (test_session.CopyFromAnotherImageTests.test_rgba_passes_copy_from_their_own_pass) ... ok
+test_below_base (test_session.IdTests.test_below_base) ... ok
+test_first_arrival_not_first_id (test_session.IdTests.test_first_arrival_not_first_id) ... ok
+test_header_rejection_does_not_receive_the_id (test_session.IdTests.test_header_rejection_does_not_receive_the_id) ... ok
+test_released_ids_stay_received (test_session.IdTests.test_released_ids_stay_received) ... ok
+test_repeated_failed_and_pending_ids (test_session.IdTests.test_repeated_failed_and_pending_ids) ... ok
+test_repeated_id (test_session.IdTests.test_repeated_id) ... ok
+test_default_size_limit (test_session.LimitTests.test_default_size_limit) ... ok
+test_order_id_size_request (test_session.LimitTests.test_order_id_size_request) ... ok
+test_request_error_fails_the_id (test_session.LimitTests.test_request_error_fails_the_id) ... ok
+test_request_error_given_by_caller (test_session.LimitTests.test_request_error_given_by_caller) ... ok
+test_retention_limit (test_session.LimitTests.test_retention_limit) ... ok
+test_size_refusal_fails_the_id (test_session.LimitTests.test_size_refusal_fails_the_id) ... ok
+test_chain_completes_in_order (test_session.PendingTests.test_chain_completes_in_order) ... ok
+test_chain_fails_in_turn (test_session.PendingTests.test_chain_fails_in_turn) ... ok
+test_end_of_session_rejects_one_at_a_time (test_session.PendingTests.test_end_of_session_rejects_one_at_a_time) ... ok
+test_failed_image_gives_ref_missing_without_condition_1 (test_session.PendingTests.test_failed_image_gives_ref_missing_without_condition_1) ... ok
+test_first_failing_item_is_reported (test_session.PendingTests.test_first_failing_item_is_reported) ... ok
+test_release_bound_moves_before_waiters_resume (test_session.PendingTests.test_release_bound_moves_before_waiters_resume) ... ok
+test_resume_order_decides_the_release_bound (test_session.PendingTests.test_resume_order_decides_the_release_bound) ... ok
+test_session_ends_while_waiting (test_session.PendingTests.test_session_ends_while_waiting) ... ok
+test_several_waiters_resume_in_arrival_order (test_session.PendingTests.test_several_waiters_resume_in_arrival_order) ... ok
+test_wait_then_image_fails (test_session.PendingTests.test_wait_then_image_fails) ... ok
+test_wait_then_proceed (test_session.PendingTests.test_wait_then_proceed) ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 2.333s
+
+OK
+
+# exit status 0, finished 2026-12-10T10:13:20Z

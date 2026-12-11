@@ -1,0 +1,7 @@
+build/
+__pycache__/
+.DS_Store
+# Not redistributable: recreate it with `make paper`.
+/cleanroom/quic/paper/sfalic-preprint.txt
+# Private working material, kept out of the repository.
+/private/

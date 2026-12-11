@@ -1,0 +1,21 @@
+# glz-py/tests/observe_reference.py, on a Mac (Darwin 27.0.0 arm64), Python 3.14.7, 2026-12-09T21:16:13Z
+# bin/glzref sha256 ed3783e5bb2fd5732f490c78ee792e9115dafa3b38ee4986a3af0fe6b60316a9
+# glz-py/glzdec.py sha256 d1ddc03b91f2abdf222599c24a8429aef41b534421a4ea052e58fb9e31bc94ea
+# command: python3 -B -I glz-py/tests/observe_reference.py bin/glzref
+
+== SQ1-a in order: 0 (h 0), 1 (h 0), then 2 (h 2) copies from 0. R = 1 after image 1.
+  reference: 0 ok 0 8 4 1 1 16 | 1 ok 1 8 4 1 1 16 | 2 critical 2 glz_decoder_window_bits: assertion 'w->images[slot] != NULL' failed | exit 0
+  reference, last stream: other pixels
+  glz-py, last stream: reject ref-released 33
+== SQ1-b out of order: 1 (h 0), 2 (h 2), 0 (h 0): m jumps from -1 to 2; then 3 (h 3) copies from 0. R = 0 with m's new value only, 1 if every step counts.
+  reference: 0 critical 1 decode: assertion 'image != NULL' failed | 1 critical 1 decode: assertion 'image != NULL' failed | 2 ok 0 8 4 1 1 16 | 3 ok 3 8 4 1 1 16 | exit 0
+  reference, last stream: the pixels of image 0
+  glz-py, last stream: ok, the pixels of image 0
+== SQ1-c the same ids in order: 0, 1 (h 0), 2 (h 2), then 3 (h 3) copies from 0. R = 1.
+  reference: 0 ok 0 8 4 1 1 16 | 1 ok 1 8 4 1 1 16 | 2 ok 2 8 4 1 1 16 | 3 critical 2 glz_decoder_window_bits: assertion 'w->images[slot] != NULL' failed | exit 0
+  reference, last stream: other pixels
+  glz-py, last stream: reject ref-released 33
+== SQ1-d control: 0, 1, 2 with h = id, then 3 (h 3) copies from 0. R = 0.
+  reference: 0 ok 0 8 4 1 1 16 | 1 ok 1 8 4 1 1 16 | 2 ok 2 8 4 1 1 16 | 3 ok 3 8 4 1 1 16 | exit 0
+  reference, last stream: the pixels of image 0
+  glz-py, last stream: ok, the pixels of image 0

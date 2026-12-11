@@ -1,0 +1,73 @@
+$ python3 -B -m unittest discover -s lz-py/tests -v
+started 2026-12-10T17:23:32Z on Darwin arm64, Python 3.14.7; package spec draft 0.8 (814f6f281d67612cc4925b5577cc6c638b448c89f65645d90e8f8c2b7cc6f318)
+lz-py/lzdec.py sha256 8b5adf9b7fc54850c2500cd49a8721e7a97365273bd8d52d4d9285dd8361fab0
+test_decoded (test_lzdec.CommandLineTests.test_decoded) ... ok
+test_palette_file (test_lzdec.CommandLineTests.test_palette_file) ... ok
+test_rejected (test_lzdec.CommandLineTests.test_rejected) ... ok
+test_request_errors (test_lzdec.CommandLineTests.test_request_errors) ... ok
+test_rgb16_little_endian (test_lzdec.CommandLineTests.test_rgb16_little_endian) ... ok
+test_usage_and_io (test_lzdec.CommandLineTests.test_usage_and_io) ... ok
+test_corpus (test_lzdec.CorpusTests.test_corpus) ... ok
+test_read_header_fields (test_lzdec.HeaderTests.test_read_header_fields) ... ok
+test_rule1_truncated_header (test_lzdec.HeaderTests.test_rule1_truncated_header) ... ok
+test_rule2_magic (test_lzdec.HeaderTests.test_rule2_magic) ... ok
+test_rule3_version (test_lzdec.HeaderTests.test_rule3_version) ... ok
+test_rule4_type (test_lzdec.HeaderTests.test_rule4_type) ... ok
+test_rule5_negative_sizes_in_order (test_lzdec.HeaderTests.test_rule5_negative_sizes_in_order) ... ok
+test_rule6_empty (test_lzdec.HeaderTests.test_rule6_empty) ... ok
+test_rule7_palette_stride (test_lzdec.HeaderTests.test_rule7_palette_stride) ... ok
+test_rule8_exact_arithmetic (test_lzdec.HeaderTests.test_rule8_exact_arithmetic) ... ok
+test_rule8_other_stride (test_lzdec.HeaderTests.test_rule8_other_stride) ... ok
+test_top_down_not_checked (test_lzdec.HeaderTests.test_top_down_not_checked) ... ok
+test_a8 (test_lzdec.OutputTests.test_a8) ... ok
+test_index_mod_palette_size (test_lzdec.OutputTests.test_index_mod_palette_size) ... ok
+test_palette_bytes_little_endian (test_lzdec.OutputTests.test_palette_bytes_little_endian) ... ok
+test_palette_rows_keep_all_pixels (test_lzdec.OutputTests.test_palette_rows_keep_all_pixels) ... ok
+test_plt1_be (test_lzdec.OutputTests.test_plt1_be) ... ok
+test_plt1_le (test_lzdec.OutputTests.test_plt1_le) ... ok
+test_plt1_uses_entries_0_and_1 (test_lzdec.OutputTests.test_plt1_uses_entries_0_and_1) ... ok
+test_plt4 (test_lzdec.OutputTests.test_plt4) ... ok
+test_rgb16 (test_lzdec.OutputTests.test_rgb16) ... ok
+test_rgb16_copy_copies_16_bits (test_lzdec.OutputTests.test_rgb16_copy_copies_16_bits) ... ok
+test_rgb24_rgb32 (test_lzdec.OutputTests.test_rgb24_rgb32) ... ok
+test_storage_order_whatever_top_down (test_lzdec.OutputTests.test_storage_order_whatever_top_down) ... ok
+test_xxxa_into_existing_pixels (test_lzdec.OutputTests.test_xxxa_into_existing_pixels) ... ok
+test_xxxa_into_left_as_it_was_on_failure (test_lzdec.OutputTests.test_xxxa_into_left_as_it_was_on_failure) ... ok
+test_xxxa_new_buffer (test_lzdec.OutputTests.test_xxxa_new_buffer) ... ok
+test_farthest_distance (test_lzdec.PayloadTests.test_farthest_distance) ... ok
+test_literal_past_end (test_lzdec.PayloadTests.test_literal_past_end) ... ok
+test_literal_runs (test_lzdec.PayloadTests.test_literal_runs) ... ok
+test_match_before_start (test_lzdec.PayloadTests.test_match_before_start) ... ok
+test_match_length_extension (test_lzdec.PayloadTests.test_match_length_extension) ... ok
+test_match_length_field (test_lzdec.PayloadTests.test_match_length_field) ... ok
+test_match_overlapping (test_lzdec.PayloadTests.test_match_overlapping) ... ok
+test_match_past_end (test_lzdec.PayloadTests.test_match_past_end) ... ok
+test_match_truncated (test_lzdec.PayloadTests.test_match_truncated) ... ok
+test_minimum_match_by_unit (test_lzdec.PayloadTests.test_minimum_match_by_unit) ... ok
+test_near_and_far_distances (test_lzdec.PayloadTests.test_near_and_far_distances) ... ok
+test_rows_and_units (test_lzdec.PayloadTests.test_rows_and_units) ... ok
+test_trailing (test_lzdec.PayloadTests.test_trailing) ... ok
+test_truncated (test_lzdec.PayloadTests.test_truncated) ... ok
+test_every_pair (test_lzdec.RequestTests.test_every_pair) ... ok
+test_header_reported_before_request (test_lzdec.RequestTests.test_header_reported_before_request) ... ok
+test_not_a_type (test_lzdec.RequestTests.test_not_a_type) ... ok
+test_palette_length_not_multiple_of_4 (test_lzdec.RequestTests.test_palette_length_not_multiple_of_4) ... ok
+test_palette_needed_for_rgb32 (test_lzdec.RequestTests.test_palette_needed_for_rgb32) ... ok
+test_request_reported_before_payload (test_lzdec.RequestTests.test_request_reported_before_payload) ... ok
+test_alpha_minimum_match_and_distances (test_lzdec.RgbaTests.test_alpha_minimum_match_and_distances) ... ok
+test_alpha_missing (test_lzdec.RgbaTests.test_alpha_missing) ... ok
+test_alpha_past_end (test_lzdec.RgbaTests.test_alpha_past_end) ... ok
+test_no_trailing_check_between_payloads (test_lzdec.RgbaTests.test_no_trailing_check_between_payloads) ... ok
+test_two_payloads (test_lzdec.RgbaTests.test_two_payloads) ... ok
+test_caller_sets_smaller_limit (test_lzdec.SizeLimitTests.test_caller_sets_smaller_limit) ... ok
+test_limit_after_header_rules (test_lzdec.SizeLimitTests.test_limit_after_header_rules) ... ok
+test_limit_is_on_stride_times_height (test_lzdec.SizeLimitTests.test_limit_is_on_stride_times_height) ... ok
+test_no_limit (test_lzdec.SizeLimitTests.test_no_limit) ... ok
+test_spice_limit_by_default (test_lzdec.SizeLimitTests.test_spice_limit_by_default) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 1.535s
+
+OK
+exit status 0
+finished 2026-12-10T17:23:34Z

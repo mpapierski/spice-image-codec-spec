@@ -1,0 +1,7 @@
+# Runs on the 10-core Mac (times CET). walkseed with 8 threads, py23scan with 10.
+start walkseed mt2002 Tue Dec  8 22:39:49 CET 2026
+done walkseed mt2002 Tue Dec  8 23:27:09 CET 2026: mt2002 done: seeds 0..4294967295, 0 hits
+start walkseed glibc Tue Dec  8 23:27:09 CET 2026
+done walkseed glibc Wed Dec  9 00:05:52 CET 2026: glibc done: seeds 0..4294967295, 0 hits
+start py23scan Wed Dec  9 00:10:07 CET 2026
+done py23scan Wed Dec  9 03:15:43 CET 2026: py23 done: a 266570956800..283823308799, 0 reports

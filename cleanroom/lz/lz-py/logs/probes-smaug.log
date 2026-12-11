@@ -1,0 +1,26 @@
+$ python3 -B -I tools/lz_fuzz.py probes corpus bin/lzref-linux-x86_64 --decoder python3 -B -I lz-py/lzdec.py --save fuzz-out-probes
+started 2026-12-10T16:53:00Z on smaug x86_64, Python 3.12.3
+lz-py/lzdec.py sha256 8b5adf9b7fc54850c2500cd49a8721e7a97365273bd8d52d4d9285dd8361fab0
+probes: 151013 streams: agree 150800, known 213
+  known         212  K1 palette stride below ceil(W/p)
+  known           1  K3 match length wraps 32 bits
+  agree       68551  accept
+  agree       37659  ref exit 1 / truncated
+  agree       30970  ref exit 3 / match-before-start
+  agree        3044  ref exit 3 / literal-past-end
+  agree        2903  ref exit 1 / stride
+  agree        2309  ref exit 3 / match-past-end
+  agree        1459  ref exit 1 / type
+  agree         834  ref exit 3 / trailing
+  agree         729  ref exit 1 / width
+  agree         729  ref exit 1 / height
+  agree         508  ref exit 3 / stride
+  agree         368  ref exit 1 / empty
+  agree         368  ref exit 3 / empty
+  agree         366  ref exit 1 / size
+  agree           2  ref exit 1 / version
+  agree           1  ref exit 1 / magic
+saved 0 mismatching streams to fuzz-out-probes
+PASS
+exit status 0
+finished 2026-12-10T16:56:31Z

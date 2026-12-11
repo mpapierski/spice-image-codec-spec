@@ -1,0 +1,79 @@
+# glz-py probes run, on smaug (Linux 6.8.0-147-generic x86_64), Python 3.12.3
+# started 2026-12-09T21:09:06Z
+# glz-py/glzdec.py sha256 d1ddc03b91f2abdf222599c24a8429aef41b534421a4ea052e58fb9e31bc94ea
+# bin/glzref-linux-x86_64 sha256 5cddc0d0169612a8869b81bad5f0f8c59eb05f964e36558111f66561c47989ed
+# tools/glz_fuzz.py sha256 55d9088e4bdc48a508ae66be495759846f4c845dbf1a5bda7d8ba92dfac44848
+# command: python3 -B -I tools/glz_fuzz.py probes bin/glzref-linux-x86_64 corpus --decoder python3 -B -I glz-py/glzdec.py --save fuzz-out/probes --record fuzz-out/probes.jsonl
+
+107222 tests: 27419 accepted by the decoder, 79803 rejected, 0 failures; 0 mismatches
+accepted: {'match': 21211, 'ref-timeout': 6208}
+rejected, by code and reference result:
+  empty                failed   240
+  empty                timeout  39
+  id                   same     61
+  id                   timeout  59
+  id                   warned   89
+  literal-past-end     warned   622
+  magic                failed   1566
+  magic                timeout  514
+  magic                warned   1440
+  match-before-start   failed   9
+  match-before-start   timeout  3
+  match-before-start   warned   2309
+  match-past-end       warned   1179
+  order                failed   2343
+  order                same     3886
+  order                timeout  737
+  order                warned   10304
+  ref-distance         failed   89
+  ref-distance         same     166
+  ref-distance         timeout  28
+  ref-distance         warned   5518
+  ref-missing          timeout  1453
+  ref-missing          warned   1388
+  ref-past-end         same     215
+  ref-past-end         warned   131
+  ref-type             same     47
+  ref-type             warned   43
+  size                 skipped  1516
+  stride               failed   608
+  stride               same     4714
+  stride               skipped  1354
+  stride               timeout  168
+  stride               warned   3529
+  trailing             failed   19
+  trailing             same     480
+  trailing             timeout  1
+  trailing             warned   3
+  truncated            failed   1584
+  truncated            same     5759
+  truncated            timeout  1069
+  truncated            warned   12060
+  type                 failed   6812
+  type                 timeout  2129
+  version              failed   1594
+  version              timeout  486
+  version              warned   1440
+REF-TIMEOUT encoders_all_rgb@8:flip232
+REF-TIMEOUT encoders_all_rgb@8:flip233
+REF-TIMEOUT encoders_all_rgb@8:flip234
+REF-TIMEOUT encoders_all_rgb@8:flip235
+REF-TIMEOUT encoders_all_rgb@8:flip236
+REF-TIMEOUT encoders_all_rgb@8:flip237
+REF-TIMEOUT encoders_all_rgb@8:flip238
+REF-TIMEOUT encoders_all_rgb@8:flip239
+REF-TIMEOUT encoders_all_rgb@8:flip240
+REF-TIMEOUT encoders_all_rgb@8:flip241
+REF-TIMEOUT encoders_all_rgb@8:flip242
+REF-TIMEOUT encoders_all_rgb@8:flip243
+REF-TIMEOUT encoders_all_rgb@8:flip244
+REF-TIMEOUT encoders_all_rgb@8:flip245
+REF-TIMEOUT encoders_all_rgb@8:flip246
+REF-TIMEOUT encoders_all_rgb@8:flip247
+REF-TIMEOUT encoders_all_rgb@8:flip248
+REF-TIMEOUT encoders_all_rgb@8:flip249
+REF-TIMEOUT encoders_all_rgb@8:flip250
+REF-TIMEOUT encoders_all_rgb@8:flip251
+PASS
+
+# exit status 0, 2455 s, finished 2026-12-09T21:50:01Z

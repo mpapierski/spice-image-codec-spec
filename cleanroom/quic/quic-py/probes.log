@@ -1,0 +1,36 @@
+# python3 -I tools/quic_fuzz.py probes corpus bin/quicref-linux-x86_64 --decoder "python3 -I quic-py/quicdec.py decode" --save fuzz-out
+# run from cleanroom/ on smaug (Linux x86_64, 32 cores, Python 3.12.3) on Wed Dec  9 10:20:29 AM UTC 2026, TMPDIR set to a scratch directory
+| Probe | Cases | Streams | agree | known (K1/K2) | mismatch | crash | skipped | ref accepted: same image / different |
+|---|---|---|---|---|---|---|---|---|
+| truncate | 400 | 15001 | 15001 | 0 (0/0) | 0 | 0 | 0 | 0 / 0 |
+| zero-tail | 400 | 8041 | 8041 | 0 (0/0) | 0 | 0 | 0 | 1 / 1807 |
+| flip | 400 | 181760 | 181631 | 126 (126/0) | 0 | 0 | 3 | 12423 / 46326 |
+| header | 400 | 17503 | 17476 | 24 (24/0) | 0 | 0 | 3 | 1186 / 3298 |
+| escape | 154 | 1713 | 1280 | 433 (433/0) | 0 | 0 | 0 | 0 / 433 |
+| run-limit | 135 | 16120 | 16086 | 34 (34/0) | 0 | 0 | 0 | 488 / 791 |
+| run-wrap | 135 | 167 | 0 | 167 (0/167) | 0 | 0 | 0 | 167 / 0 |
+| all | | 240305 | 239515 | 784 (617/167) | 0 | 0 | 6 | 14265 / 52655 |
+
+Runs ending at a step boundary, re-encoded one pixel too long: 7107 in 37 cases. The reference rejects 7107 at the run, strict 7107; the segment-limit-off mutation gets past 7107.
+
+Invalid escapes, streams the reference accepted (compat must match it exactly): b=8: 425 of 1418, b=5: 8 of 295
+
+Reason codes when both reject (strict, ref): count
+  truncated  truncated  75042
+  run-limit  run-limit  20622
+  too-short  truncated  19160
+  magic      magic      14400
+  version    version    14000
+  type       type       13775
+  escape     truncated  6430
+  too-large  too-large  6136
+  size       size       3652
+  escape     run-limit  152
+  run-limit  truncated  7
+  too-short  run-limit  3
+
+PASS: 0 mismatches or crashes; 0 rejections with an unexpected pair of reasons
+real 2690.43
+user 45552.57
+sys 2256.98
+exit=0

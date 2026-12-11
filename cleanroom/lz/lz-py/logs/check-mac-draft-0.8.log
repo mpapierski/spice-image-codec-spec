@@ -1,0 +1,7 @@
+$ python3 -B -I tools/lz_fuzz.py check corpus --decoder "python3 -B -I lz-py/lzdec.py"
+started 2026-12-10T17:23:29Z on Darwin arm64, Python 3.14.7; package spec draft 0.8 (814f6f281d67612cc4925b5577cc6c638b448c89f65645d90e8f8c2b7cc6f318)
+lz-py/lzdec.py sha256 8b5adf9b7fc54850c2500cd49a8721e7a97365273bd8d52d4d9285dd8361fab0
+364 cases; 649/649 outputs match the manifest
+PASS
+exit status 0
+finished 2026-12-10T17:23:32Z

@@ -1,0 +1,9 @@
+# glz-py check run, on a Mac (Darwin 27.0.0 arm64), Python 3.14.7
+# started 2026-12-10T10:13:00Z
+# glz-py/glzdec.py sha256 090adbec7e071a7118b87f86619bb04abf010734d203937a83113e8d005ca80d
+# tools/glz_fuzz.py sha256 55d9088e4bdc48a508ae66be495759846f4c845dbf1a5bda7d8ba92dfac44848
+# command: python3 -B -I tools/glz_fuzz.py check corpus --decoder "python3 -B -I glz-py/glzdec.py"
+
+207 cases, 754 images, 1038 outputs checked: PASS
+
+# exit status 0, 5 s, finished 2026-12-10T10:13:05Z

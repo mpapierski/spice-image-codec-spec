@@ -1,0 +1,7 @@
+200000 sessions, 754976 streams (237982 completed after a later stream arrived): 200000 sessions agree, 0 differ
+results of the spec side, by stream: {'empty': 258, 'id': 54722, 'literal-past-end': 148, 'magic': 1768, 'match-before-start': 2021, 'match-past-end': 331, 'ok': 466673, 'order': 126, 'ref-distance': 65479, 'ref-missing': 148520, 'ref-past-end': 86, 'ref-released': 3858, 'ref-type': 1177, 'size': 211, 'stride': 2783, 'trailing': 187, 'truncated': 4920, 'type': 195, 'version': 1513}
+
+real	16m6.789s
+user	438m59.329s
+sys	64m41.348s
+codes-exit 0

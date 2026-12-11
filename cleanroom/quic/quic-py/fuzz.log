@@ -1,0 +1,39 @@
+# python3 -I tools/quic_fuzz.py fuzz corpus bin/quicref-linux-x86_64 --iterations 200000 --seed 1 --decoder "python3 -I quic-py/quicdec.py decode" --save fuzz-out
+# run from cleanroom/ on smaug (Linux x86_64, 32 cores, Python 3.12.3) on Wed Dec  9 10:20:29 AM UTC 2026, TMPDIR set to a scratch directory
+390 corpus streams of at most 16384 bytes; 200000 iterations, seed 1
+| Operator | Cases | Streams | agree | known (K1/K2) | mismatch | crash | skipped | ref accepted: same image / different |
+|---|---|---|---|---|---|---|---|---|
+| flip1 | - | 45598 | 45568 | 30 (30/0) | 0 | 0 | 0 | 4149 / 11412 |
+| flipN | - | 23270 | 23265 | 5 (5/0) | 0 | 0 | 0 | 52 / 1922 |
+| byte | - | 18541 | 18533 | 8 (8/0) | 0 | 0 | 0 | 1721 / 3816 |
+| word | - | 11319 | 11313 | 6 (6/0) | 0 | 0 | 0 | 1210 / 2110 |
+| truncate | - | 11497 | 11497 | 0 (0/0) | 0 | 0 | 0 | 174 / 0 |
+| zero-tail | - | 11511 | 11511 | 0 (0/0) | 0 | 0 | 0 | 2570 / 2112 |
+| delete-bits | - | 13766 | 13756 | 10 (10/0) | 0 | 0 | 0 | 2684 / 3048 |
+| insert-bits | - | 13664 | 13651 | 13 (13/0) | 0 | 0 | 0 | 2910 / 5290 |
+| dup-words | - | 6813 | 6809 | 4 (4/0) | 0 | 0 | 0 | 3502 / 1202 |
+| splice | - | 11388 | 11363 | 25 (25/0) | 0 | 0 | 0 | 2418 / 3279 |
+| header | - | 13836 | 13806 | 30 (30/0) | 0 | 0 | 0 | 775 / 2361 |
+| run-reencode | - | 9587 | 9527 | 60 (60/0) | 0 | 0 | 0 | 1310 / 431 |
+| escape | - | 9210 | 4946 | 4264 (4264/0) | 0 | 0 | 0 | 706 / 3558 |
+| all | | 200000 | 195545 | 4455 (4455/0) | 0 | 0 | 0 | 24181 / 40541 |
+
+Reason codes when both reject (strict, ref): count
+  truncated  truncated  68771
+  magic      magic      13581
+  version    version    10698
+  too-short  truncated  10478
+  escape     truncated  9848
+  run-limit  run-limit  8122
+  type       type       7904
+  size       size       3380
+  too-large  too-large  2220
+  escape     run-limit  249
+  too-short  run-limit  18
+  run-limit  truncated  9
+
+PASS: 0 mismatches or crashes; 0 rejections with an unexpected pair of reasons
+real 2117.53
+user 31166.86
+sys 1661.42
+exit=0

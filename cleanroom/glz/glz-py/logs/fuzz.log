@@ -1,0 +1,91 @@
+# glz-py fuzz run, on smaug (Linux 6.8.0-147-generic x86_64), Python 3.12.3
+# started 2026-12-09T21:50:01Z
+# glz-py/glzdec.py sha256 d1ddc03b91f2abdf222599c24a8429aef41b534421a4ea052e58fb9e31bc94ea
+# bin/glzref-linux-x86_64 sha256 5cddc0d0169612a8869b81bad5f0f8c59eb05f964e36558111f66561c47989ed
+# tools/glz_fuzz.py sha256 55d9088e4bdc48a508ae66be495759846f4c845dbf1a5bda7d8ba92dfac44848
+# command: python3 -B -I tools/glz_fuzz.py fuzz bin/glzref-linux-x86_64 corpus 200000 --seed 1 --decoder python3 -B -I glz-py/glzdec.py --save fuzz-out/fuzz --record fuzz-out/fuzz.jsonl
+
+200000 tests: 18056 accepted by the decoder, 181944 rejected, 0 failures; 0 mismatches
+accepted: {'match': 13869, 'ref-timeout': 4187}
+rejected, by code and reference result:
+  empty                failed   1326
+  empty                timeout  1287
+  id                   same     47
+  id                   skipped  12
+  id                   timeout  827
+  id                   warned   913
+  literal-past-end     timeout  495
+  literal-past-end     warned   1365
+  magic                failed   3470
+  magic                skipped  6970
+  magic                timeout  3000
+  magic                warned   1049
+  match-before-start   failed   1
+  match-before-start   timeout  2798
+  match-before-start   warned   14081
+  match-past-end       timeout  367
+  match-past-end       warned   2332
+  order                failed   29
+  order                same     68
+  order                skipped  513
+  order                timeout  132
+  order                warned   169
+  ref-distance         failed   4
+  ref-distance         same     238
+  ref-distance         timeout  7484
+  ref-distance         warned   44396
+  ref-missing          same     32
+  ref-missing          timeout  2001
+  ref-missing          warned   3978
+  ref-past-end         same     16
+  ref-past-end         timeout  32
+  ref-past-end         warned   357
+  ref-released         warned   1
+  ref-type             same     57
+  ref-type             timeout  30
+  ref-type             warned   293
+  size                 skipped  1517
+  stride               failed   301
+  stride               same     1399
+  stride               skipped  6662
+  stride               timeout  6311
+  stride               warned   5888
+  trailing             failed   1
+  trailing             same     1733
+  trailing             timeout  915
+  trailing             warned   468
+  truncated            failed   7605
+  truncated            same     6821
+  truncated            skipped  2642
+  truncated            timeout  11700
+  truncated            warned   14157
+  type                 failed   416
+  type                 skipped  673
+  type                 timeout  388
+  version              failed   3034
+  version              skipped  5584
+  version              timeout  2641
+  version              warned   918
+REF-TIMEOUT single_rgb16_noise_7x5_bu@0:fuzz12
+REF-TIMEOUT single_rgb32_noise_1x1_bu@0:fuzz43
+REF-TIMEOUT single_rgb32_periodic_7x5_bu@0:fuzz44
+REF-TIMEOUT single_rgb16_gradient_130x9_bu@0:fuzz68
+REF-TIMEOUT single_rgb32_noise_1x1_bu@0:fuzz122
+REF-TIMEOUT single_rgb32_few_3x1_td@0:fuzz123
+REF-TIMEOUT single_rgb32_mixed_130x9_bu@0:fuzz224
+REF-TIMEOUT single_rgb16_few_17x13_td@0:fuzz389
+REF-TIMEOUT single_rgb32_text_64x48_td@0:fuzz392
+REF-TIMEOUT single_rgba_few_1x1_td@0:fuzz456
+REF-TIMEOUT single_rgba_gradient_7x5_bu@0:fuzz527
+REF-TIMEOUT single_rgb16_mixed_1x1_td@0:fuzz557
+REF-TIMEOUT single_rgb16_few_17x13_td@0:fuzz570
+REF-TIMEOUT single_rgb16_flat_3x1_bu@0:fuzz596
+REF-TIMEOUT single_rgba_periodic_3x1_td@0:fuzz597
+REF-TIMEOUT single_rgba_flat_130x9_td@0:fuzz600
+REF-TIMEOUT single_rgb32_gradient_17x13_td@0:fuzz647
+REF-TIMEOUT single_rgb16_flat_3x1_bu@0:fuzz708
+REF-TIMEOUT single_rgb16_flat_3x1_td@0:fuzz721
+REF-TIMEOUT single_rgb16_periodic_64x48_bu@0:fuzz786
+PASS
+
+# exit status 0, 7676 s, finished 2026-12-09T23:57:57Z

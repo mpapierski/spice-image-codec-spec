@@ -1,0 +1,23 @@
+  known           2  K1 palette stride below ceil(W/p)
+fuzz: 200000 streams: agree 199962, known 2, skipped 36
+  agree       65899  ref exit 3 / match-before-start
+  agree       59702  ref exit 1 / truncated
+  agree       29748  ref exit 3 / trailing
+  agree       27651  accept
+  agree        9640  ref exit 3 / literal-past-end
+  agree        2841  ref exit 3 / match-past-end
+  agree        1484  ref exit 1 / stride
+  agree         910  ref exit 1 / magic
+  agree         824  ref exit 1 / version
+  agree         774  ref exit 1 / type
+  agree         251  ref exit 1 / empty
+  agree         123  ref exit 3 / stride
+  agree          55  ref exit 1 / width
+  agree          39  ref exit 1 / height
+  agree          19  ref exit 1 / size
+  agree           2  ref exit 3 / empty
+PASS
+
+real	0m13.120s
+user	2m27.869s
+sys	2m24.606s

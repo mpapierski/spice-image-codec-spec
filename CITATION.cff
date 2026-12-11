@@ -1,0 +1,90 @@
+cff-version: 1.2.0
+message: >-
+  If you use these specifications, their test corpora or decoders, please cite them as below.
+  Please also credit the SPICE project developers, who designed QUIC, LZ and GLZ; Roman
+  Starosolski, whose SFALIC algorithm and software QUIC is based on; and Ariya Hidayat, whose
+  FastLZ format LZ's payload, and so GLZ's, is based on. LZ's method is that of Ziv and Lempel
+  (1977).
+title: "SPICE image streams: decoder specifications for QUIC, LZ and GLZ"
+version: "QUIC 0.14, LZ 0.9, GLZ 0.6"
+date-released: 2026-12-11
+authors:
+  - family-names: Papierski
+    given-names: Michał
+license:
+  - CC-BY-4.0
+  - MIT
+  - Apache-2.0
+  - LGPL-2.1-or-later
+keywords:
+  - SPICE
+  - QUIC
+  - SFALIC
+  - LZ
+  - GLZ
+  - FastLZ
+  - LZ77
+  - lossless image compression
+  - file format specification
+references:
+  - type: software
+    title: spice-common
+    authors:
+      - name: "The SPICE project developers (Red Hat, Inc. and contributors)"
+    repository-code: "https://gitlab.freedesktop.org/spice/spice-common"
+    commit: 242a9d5148380758d613139873ab69d8a238166e
+    license: LGPL-2.1-or-later
+  - type: software
+    title: "SPICE server"
+    authors:
+      - name: "The SPICE project developers (Red Hat, Inc. and contributors)"
+    repository-code: "https://gitlab.freedesktop.org/spice/spice"
+    commit: 3c863c1ebdedd02959e35d34312347d78276d0c5
+    license: LGPL-2.1-or-later
+  - type: software
+    title: spice-gtk
+    authors:
+      - name: "The SPICE project developers (Red Hat, Inc. and contributors)"
+    repository-code: "https://gitlab.freedesktop.org/spice/spice-gtk"
+    commit: 3d626aa11f47cc62740a83fc3310dbb88e296189
+    license: LGPL-2.1-or-later
+  - type: article
+    title: "Simple fast and adaptive lossless image compression algorithm"
+    authors:
+      - family-names: Starosolski
+        given-names: Roman
+    journal: "Software: Practice and Experience"
+    volume: 37
+    issue: 1
+    start: 65
+    end: 91
+    year: 2007
+    doi: 10.1002/spe.746
+  - type: software
+    title: SFALIC
+    authors:
+      - family-names: Starosolski
+        given-names: Roman
+    url: "https://sun.aei.polsl.pl/~rstaros/sfalic/"
+  - type: software
+    title: FastLZ
+    authors:
+      - family-names: Hidayat
+        given-names: Ariya
+    repository-code: "https://github.com/ariya/FastLZ"
+    commit: b1342dabcf5257ab303743c9332fe75e9147a011
+    license: MIT
+  - type: article
+    title: "A universal algorithm for sequential data compression"
+    authors:
+      - family-names: Ziv
+        given-names: Jacob
+      - family-names: Lempel
+        given-names: Abraham
+    journal: "IEEE Transactions on Information Theory"
+    volume: 23
+    issue: 3
+    start: 337
+    end: 343
+    year: 1977
+    doi: 10.1109/TIT.1977.1055714

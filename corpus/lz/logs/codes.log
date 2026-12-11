@@ -1,0 +1,16 @@
+codes: 351013 streams: agree 350977, skipped 36
+  agree       97361  reject truncated
+  agree       96869  reject match-before-start
+  agree       96202  accept
+  agree       30582  reject trailing
+  agree       12684  reject literal-past-end
+  agree        5232  reject stride
+  agree        5151  reject match-past-end
+  agree        2233  reject type
+  agree         989  reject empty
+  agree         911  reject magic
+  agree         826  reject version
+  agree         784  reject width
+  agree         768  reject height
+  agree         385  reject size
+PASS
