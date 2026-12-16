@@ -91,6 +91,54 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Michał Papierski", "Red Hat, Inc. and the SPICE project contributors"]
 SPDX-License-Identifier = "LGPL-2.1-or-later"
 
+# The encoder clean-room package: its documents, spec copies and corpus copies (CC BY 4.0), its
+# checker (MIT OR Apache-2.0), copies of the three decoders to run, the encoders written in it, and
+# the reference binaries (LGPL).
+[[annotations]]
+path = [
+  "cleanroom/encoders/README.md", "cleanroom/encoders/SHA256SUMS", "cleanroom/encoders/SPEC-QUESTIONS.md",
+  "cleanroom/encoders/spec/**", "cleanroom/encoders/corpus/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Michał Papierski (editor)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "cleanroom/encoders/tools/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Michał Papierski"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/encoders/decoders/quic-py/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The quic-py authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/encoders/decoders/lz-py/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The lz-py authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/encoders/decoders/glz-py/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The glz-py authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/encoders/enc-py/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The enc-py authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "cleanroom/encoders/bin/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Michał Papierski", "Red Hat, Inc. and the SPICE project contributors"]
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
 # The reference side: code that is, contains or links spice-common's LGPL code, and the binaries
 # built from it. Source: harness/ and harness/spice-common/.
 [[annotations]]

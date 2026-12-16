@@ -5,3 +5,5 @@ __pycache__/
 /cleanroom/quic/paper/sfalic-preprint.txt
 # Private working material, kept out of the repository.
 /private/
+# The encoder clean room's scratch folder.
+/cleanroom/encoders/work/

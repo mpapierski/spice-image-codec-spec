@@ -1,0 +1,54 @@
+Tue Dec 15 10:57:47 CET 2026
+python3 -B -m unittest discover -s tests -v   (macOS arm64, Python 3.15.3)
+b0f5184999da0cebc5a22f26d1dc6d264461503758852a4a6ca7b588cfa03725  quicenc.py
+badf6ee0120e9ea81f6c2e42980a80e558c459e24e1ad59fc56c5f0199fb2920  lzenc.py
+6653a4c9a123a2a7a726e10cdb39c5327170f05e3067615abc5b60f50f4e6674  glzenc.py
+400891c909bfe085bd594805cb92a782a518a250c36fd35c50d75b63f732fb82  tests/common.py
+90cd49d6ba5b8f3c960cb7b5c005d4df6f6a20ca173566822f92190f19adb30f  tests/corpus_stats.py
+463d5404c542ae0cc671222a66edd456e6afe6ffc45c535e589cc19017d8551f  tests/specparse.py
+6c25d5eac21c2aa4ca30ae522200068ac3f38e5645d2f23be99f86c6bde84726  tests/test_glz.py
+a6803731a6c7661614f3637d79050661bc814042d3599649f0d559629b5c656c  tests/test_lz.py
+77904dd614693c9c65077d36c5bfa66e78e448dad661c66b1a933098002be220  tests/test_quic.py
+test_decoders (test_glz.DecodeTest.test_decoders) ... ok
+test_forced_long_form (test_glz.DecodeTest.test_forced_long_form)
+The F = 1 form for an offset below 2^12 (GLZ §3.3: every form is ... ok
+test_header (test_glz.HeaderTest.test_header) ... ok
+test_ids_and_heads (test_glz.HeaderTest.test_ids_and_heads) ... ok
+test_images_coded_alone (test_glz.HeaderTest.test_images_coded_alone) ... ok
+test_window_and_encoder_unused (test_glz.HeaderTest.test_window_and_encoder_unused) ... ok
+test_all_forms (test_glz.ItemTest.test_all_forms) ... ok
+test_shortest_form (test_glz.ItemTest.test_shortest_form) ... ok
+test_rejects_bad_input (test_glz.SessionTest.test_rejects_bad_input) ... ok
+test_round_trip_and_forms (test_glz.SessionTest.test_round_trip_and_forms) ... ok
+test_decoders (test_lz.DecodeTest.test_decoders) ... ok
+test_extension_bytes (test_lz.ItemTest.test_extension_bytes) ... ok
+test_literal_run (test_lz.ItemTest.test_literal_run) ... ok
+test_match_forms (test_lz.ItemTest.test_match_forms) ... ok
+test_rejects_bad_input (test_lz.StreamTest.test_rejects_bad_input) ... ok
+test_rgb16_keeps_bit15 (test_lz.StreamTest.test_rgb16_keeps_bit15) ... ok
+test_rgba_two_payloads (test_lz.StreamTest.test_rgba_two_payloads) ... ok
+test_round_trip_and_forms (test_lz.StreamTest.test_round_trip_and_forms) ... ok
+test_all_types (test_quic.DecodeTest.test_all_types) ... ok
+test_long_run (test_quic.DecodeTest.test_long_run) ... ok
+test_rgb16_bit15 (test_quic.DecodeTest.test_rgb16_bit15) ... ok
+test_buckets (test_quic.ModelTest.test_buckets) ... ok
+test_fold (test_quic.ModelTest.test_fold) ... ok
+test_halving (test_quic.ModelTest.test_halving) ... ok
+test_segment_end (test_quic.ModelTest.test_segment_end) ... ok
+test_worked_example_updates (test_quic.ModelTest.test_worked_example_updates) ... ok
+test_round_trip (test_quic.RunCodeTest.test_round_trip) ... ok
+test_header (test_quic.StreamTest.test_header) ... ok
+test_length_and_trailer (test_quic.StreamTest.test_length_and_trailer) ... ok
+test_rejects_bad_input (test_quic.StreamTest.test_rejects_bad_input) ... ok
+test_worked_example (test_quic.StreamTest.test_worked_example) ... ok
+test_annex_a_balance (test_quic.TablesTest.test_annex_a_balance) ... ok
+test_annex_a_hash (test_quic.TablesTest.test_annex_a_hash) ... ok
+test_annex_b (test_quic.TablesTest.test_annex_b) ... ok
+test_codeword_lengths (test_quic.TablesTest.test_codeword_lengths) ... ok
+test_prefix_free (test_quic.TablesTest.test_prefix_free) ... ok
+test_top_rank (test_quic.TablesTest.test_top_rank) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 10.516s
+
+OK

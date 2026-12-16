@@ -1,0 +1,24 @@
+# 2026-12-15 09:58:17 UTC on smaug (Linux x86_64, Python 3.12.3), in ~/enc-cleanroom
+# 6653a4c9a123a2a7a726e10cdb39c5327170f05e3067615abc5b60f50f4e6674  enc-py/glzenc.py
+$ python3 -B -I tools/enc_check.py glz --encoder "python3 -B -I enc-py/glzenc.py" --save work/fail-glz
+glz: 207 cases from /home/michal/enc-cleanroom/corpus/glz
+encoder:   python3 -B -I /home/michal/enc-cleanroom/enc-py/glzenc.py
+decoder:   python3 -B -I /home/michal/enc-cleanroom/decoders/glz-py/glzdec.py
+reference: /home/michal/enc-cleanroom/bin/glzref-linux-x86_64
+  25/207 cases
+  50/207 cases
+  75/207 cases
+  100/207 cases
+  125/207 cases
+  150/207 cases
+  175/207 cases
+  200/207 cases
+  207/207 cases
+
+cases:     207, encoded 207, failed 0
+decoder:   1038/1038 outputs match the manifest
+reference: 633/633 outputs match the manifest; 121 images not compared (manifest)
+bytes:     554862 written for 4314385 of input
+PASS
+# elapsed 2.41 s
+# exit status 0

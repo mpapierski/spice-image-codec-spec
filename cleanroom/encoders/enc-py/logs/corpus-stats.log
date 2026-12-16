@@ -1,0 +1,40 @@
+# 2026-12-15 09:58:32 UTC on smaug (Linux x86_64, Python 3.12.3), in ~/enc-cleanroom/enc-py
+$ python3 -B -I tests/corpus_stats.py
+== quic
+bytes written                                      863420
+cases                                              400
+escape codewords                                   224025
+model updates                                      364759
+plain codewords                                    1443425
+run blocks at r = 31                               1
+run codes                                          54182
+run codes of length 0                              13124
+run codes of length 1 or more                      41058
+runs stopped by a step boundary                    121
+streams identical to the reference encoder's       400
+== lz
+bytes written                                      657184
+cases                                              364
+far matches                                        169
+largest distance                                   73000
+length extensions                                  4955
+literal runs                                       12934
+literal runs of 32 units                           11275
+longest match                                      72699
+matches that overlap their output                  1929
+near matches                                       5396
+== glz
+F = 0 matches                                      103730
+F = 1 matches                                      53
+F = 1 matches with the byte y                      4
+bytes written                                      554862
+cases                                              207
+copies within the image                            103783
+images                                             754
+largest offset within an image                     131327
+length extensions                                  27195
+literal runs                                       18044
+literal runs of 32 units                           1852
+longest match                                      131071
+matches with 0 image-distance bytes                103783
+# exit status 0

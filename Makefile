@@ -48,18 +48,27 @@ SEED ?= 1
 # The clean-room packages are frozen: each decoder pins the hash of its package's list (README.md).
 CLEANROOM_PINS := quic:581567c4c3f1d42e6428264f9fbd6466d4ecefa9cf56c65ed93a3fc3cf2c126d \
 	lz:48791500607997710f9a8f3d0f549dec6a8ee7782eedd84169ac843362653bd9 \
-	glz:033821844cd795d318ff4586e45c5dd2caedc370ec0401fa5c0ba531e9b89ca4
+	glz:033821844cd795d318ff4586e45c5dd2caedc370ec0401fa5c0ba531e9b89ca4 \
+	encoders:87b138762d83170869b5dfadf0bb773f47e6ea8c8645878b5a7a9f76db28ad98
 HASHED := Makefile .gitignore .gitattributes .github README.md REUSE.toml CITATION.cff LICENSES spice-quic-notes.md spice-lz-notes.md spice-glz-notes.md spec corpus tools \
 	harness research cleanroom/quic/SHA256SUMS cleanroom/quic/SPEC-QUESTIONS.md cleanroom/quic/quic-py \
 	cleanroom/lz/SHA256SUMS cleanroom/lz/SPEC-QUESTIONS.md cleanroom/lz/lz-py \
-	cleanroom/glz/SHA256SUMS cleanroom/glz/SPEC-QUESTIONS.md cleanroom/glz/glz-py
+	cleanroom/glz/SHA256SUMS cleanroom/glz/SPEC-QUESTIONS.md cleanroom/glz/glz-py \
+	cleanroom/encoders/SHA256SUMS cleanroom/encoders/SPEC-QUESTIONS.md cleanroom/encoders/enc-py
 
 # research/tabrand search programs (research/tabrand/README.md, step 4).
 TABRAND_PROGS := lcg_hidden seedscan walkscan walkseed seedextra py23scan whscan
 TABRAND_CFLAGS ?= -O3 -pthread
 
+# The encoder clean-room package, its encoders, and the spec-side decoder of each format.
+ENC := cleanroom/encoders
+ENC_FORMATS := quic lz glz
+ENC_SPEC_DECODER_quic := tools/quic_decode.py decode
+ENC_SPEC_DECODER_lz := tools/lz_decode.py
+ENC_SPEC_DECODER_glz := tools/glz_decode.py
+
 .DEFAULT_GOAL := help
-.PHONY: help all pdf tex test check verify sums paper probes fuzz lz-probes lz-fuzz lz-codes tabrand reference lzref glzref glz-probes glz-fuzz glz-codes clean
+.PHONY: help all pdf tex test check verify sums enc-test enc-check paper probes fuzz lz-probes lz-fuzz lz-codes tabrand reference lzref glzref glz-probes glz-fuzz glz-codes clean
 
 help:
 	@echo 'make pdf        build/quic-, lz- and glz-decoder-spec.pdf (pandoc, xelatex)'
@@ -82,6 +91,10 @@ help:
 	@echo 'make glz-codes  GLZ spec §8.5: tools/glz_decode.py against glz-py, ITERATIONS=$(ITERATIONS) SEED=$(SEED)'
 	@echo 'make lz-probes, make lz-fuzz LZREF=<lzref>   LZ spec §7.3 checks against the reference'
 	@echo 'make lz-codes   LZ spec §7.4: rejection codes, tools/lz_decode.py against cleanroom/lz/lz-py'
+	@echo 'make enc-test   enc-py unit tests (cleanroom/encoders/enc-py; about 30 s)'
+	@echo 'make enc-check  enc-py on every corpus: each stream decoded by the package decoder, the'
+	@echo '                reference driver and the spec-side decoder, and compared with the'
+	@echo '                reference encoder'"'"'s streams (a few minutes; faster on a big machine)'
 	@echo 'make clean      remove build/ and every __pycache__'
 
 all: verify test check pdf
@@ -118,6 +131,30 @@ check:
 		--decoder "$(DECODER)"
 	TMPDIR="$(TMP)" $(PY) tools/lz_decode.py check corpus/lz
 	TMPDIR="$(TMP)" $(PY) tools/glz_decode.py check corpus/glz
+	@$(RM_PYCACHE)
+
+# The encoders written in the encoder clean room (cleanroom/encoders/README.md, "Checking the
+# encoders"). enc-check runs each encoder on its whole corpus twice: decoded by the package's
+# clean-room decoder and the reference driver, then by the spec-side decoder. Then it compares
+# the streams of the first run with the reference encoder's (informative). Each run rewrites
+# every kept stream, and a stream not written fails the run before the comparison.
+enc-test:
+	@mkdir -p "$(TMP)"
+	cd $(ENC)/enc-py && TMPDIR="$(TMP)" $(PYTHON) -B -m unittest discover -s tests
+	@$(RM_PYCACHE)
+
+enc-check:
+	@mkdir -p "$(TMP)"
+	@set -e; for f in $(ENC_FORMATS); do \
+		echo "== $$f: enc-py, decoded by the package decoder and the reference driver"; \
+		(cd $(ENC) && TMPDIR="$(TMP)" $(PY) tools/enc_check.py $$f \
+			--encoder "$(PY) enc-py/$${f}enc.py" --keep "$(TMP)/enc-keep-$$f"); \
+	done
+	@set -e; $(foreach f,$(ENC_FORMATS),echo "== $(f): enc-py, decoded by the spec-side decoder"; \
+		(cd $(ENC) && TMPDIR="$(TMP)" $(PY) tools/enc_check.py $(f) --reference none \
+			--encoder "$(PY) enc-py/$(f)enc.py" --decoder "$(PY) $(CURDIR)/$(ENC_SPEC_DECODER_$(f))");)
+	@echo "== enc-py against the reference encoder's streams (informative)"
+	@for f in $(ENC_FORMATS); do $(PY) tools/enc_compare.py $$f "$(TMP)/enc-keep-$$f" corpus/$$f; done
 	@$(RM_PYCACHE)
 
 lz-probes:
@@ -168,6 +205,7 @@ verify:
 	cd cleanroom/quic && $(SHA256) -c --quiet SHA256SUMS
 	cd cleanroom/lz && $(SHA256) -c --quiet SHA256SUMS
 	cd cleanroom/glz && $(SHA256) -c --quiet SHA256SUMS
+	cd cleanroom/encoders && $(SHA256) -c --quiet SHA256SUMS
 	@echo "all files match SHA256SUMS and the clean-room packages' SHA256SUMS"
 
 sums:
