@@ -49,7 +49,7 @@ SEED ?= 1
 CLEANROOM_PINS := quic:581567c4c3f1d42e6428264f9fbd6466d4ecefa9cf56c65ed93a3fc3cf2c126d \
 	lz:48791500607997710f9a8f3d0f549dec6a8ee7782eedd84169ac843362653bd9 \
 	glz:033821844cd795d318ff4586e45c5dd2caedc370ec0401fa5c0ba531e9b89ca4 \
-	encoders:87b138762d83170869b5dfadf0bb773f47e6ea8c8645878b5a7a9f76db28ad98
+	encoders:a8609f946c83d932ee52c8739b8e2df94fcedfae6734bf0430c5a8275b3d6092
 HASHED := Makefile .gitignore .gitattributes .github README.md REUSE.toml CITATION.cff LICENSES spice-quic-notes.md spice-lz-notes.md spice-glz-notes.md spec corpus tools \
 	harness research cleanroom/quic/SHA256SUMS cleanroom/quic/SPEC-QUESTIONS.md cleanroom/quic/quic-py \
 	cleanroom/lz/SHA256SUMS cleanroom/lz/SPEC-QUESTIONS.md cleanroom/lz/lz-py \
@@ -202,15 +202,12 @@ $(PAPER):
 verify:
 	@test -f $(PAPER) || { echo '$(PAPER) is not in the repository: run make paper first'; exit 1; }
 	$(SHA256) -c --quiet SHA256SUMS
-	cd cleanroom/quic && $(SHA256) -c --quiet SHA256SUMS
-	cd cleanroom/lz && $(SHA256) -c --quiet SHA256SUMS
-	cd cleanroom/glz && $(SHA256) -c --quiet SHA256SUMS
-	cd cleanroom/encoders && $(SHA256) -c --quiet SHA256SUMS
+	$(PYTHON) tools/check_packages.py
 	@echo "all files match SHA256SUMS and the clean-room packages' SHA256SUMS"
 
 sums:
 	@for pin in $(CLEANROOM_PINS); do p=$${pin%%:*}; h=$${pin#*:}; \
-		(cd cleanroom/$$p && $(SHA256) -c --quiet SHA256SUMS) || \
+		$(PYTHON) tools/check_packages.py $$p > /dev/null || \
 			{ echo "cleanroom/$$p/ has changed: see README.md before regenerating"; exit 1; }; \
 		test "$$($(SHA256) cleanroom/$$p/SHA256SUMS | cut -d ' ' -f 1)" = "$$h" || \
 			{ echo "cleanroom/$$p/SHA256SUMS is not the list its decoder pins: see README.md"; exit 1; }; \

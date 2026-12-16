@@ -1,5 +1,5 @@
-# 2026-12-15 09:58:16 UTC on smaug (Linux x86_64, Python 3.12.3), in ~/enc-cleanroom
-# badf6ee0120e9ea81f6c2e42980a80e558c459e24e1ad59fc56c5f0199fb2920  enc-py/lzenc.py
+# 2026-12-16 12:32:52 UTC on smaug (Linux x86_64, Python 3.12.3), in ~/enc-cleanroom
+# 0ce644300a491a4af319539fb6ebfac4262887b44d7493a178c78bf57e173876  enc-py/lzenc.py
 $ python3 -B -I tools/enc_check.py lz --encoder "python3 -B -I enc-py/lzenc.py" --save work/fail-lz
 lz: 364 cases from /home/michal/enc-cleanroom/corpus/lz
 encoder:   python3 -B -I /home/michal/enc-cleanroom/enc-py/lzenc.py
@@ -26,5 +26,5 @@ decoder:   649/649 outputs match the manifest
 reference: 649/649 outputs match the manifest
 bytes:     657184 written for 2642149 of input
 PASS
-# elapsed 1.75 s
+# elapsed 1.73 s
 # exit status 0

@@ -15,6 +15,13 @@ on:
   pull_request:
     paths: ["spec/**", "Makefile", ".github/workflows/pdf.yml"]
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: >-
+          Earlier drafts to release, as space-separated <commit>:<path> items, each the commit
+          and path where the draft's Markdown source is kept
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -88,5 +95,68 @@ jobs:
             } > notes.md
             name=$(echo "$format" | tr '[:lower:]' '[:upper:]')
             gh release create "$tag" "$pdf" --target "$GITHUB_SHA" \
+              --title "$name decoder specification, draft $draft" --notes-file notes.md
+          done
+
+  # Releases earlier drafts, which are no longer in spec/, from the commit where each one's source
+  # is kept. Run by hand: workflow_dispatch with the backfill input. Each gets the same release as a
+  # current draft, built from its source with today's Makefile, and is not marked as the latest.
+  backfill:
+    if: github.event_name == 'workflow_dispatch' && inputs.backfill != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install pandoc, XeLaTeX and the fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends make pandoc texlive-xetex \
+            texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
+            lmodern fonts-stix fonts-dejavu-core
+
+      - name: Release each earlier draft that has no release yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ITEMS: ${{ inputs.backfill }}
+        run: |
+          set -euo pipefail
+          for item in $ITEMS; do
+            commit="${item%%:*}"
+            path="${item#*:}"
+            [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "$item: not <40-hex commit>:<path>"; exit 1; }
+            format=$(basename "$path" | sed -E 's/-decoder-spec.*//')
+            case "$format" in quic|lz|glz) ;; *) echo "$path: not a specification"; exit 1 ;; esac
+            md="spec/${format}-decoder-spec.md"
+            git show "${commit}:${path}" > "$md"
+            draft=$(sed -nE '1,10s/^Draft ([0-9]+\.[0-9]+), .*/\1/p' "$md" | head -n 1)
+            test -n "$draft" || { echo "$path: no 'Draft <n>, <date>.' line"; exit 1; }
+            tag="${format}-draft-${draft}"
+            if gh release view "$tag" > /dev/null 2>&1; then
+              echo "$tag: already released"
+              continue
+            fi
+            make "build/${format}-decoder-spec.pdf" MONOFONT='DejaVu Sans Mono'
+            pdf="build/${format}-decoder-spec-draft-${draft}.pdf"
+            cp "build/${format}-decoder-spec.pdf" "$pdf"
+            {
+              awk '/^Changes from draft /{p=1} p && /^$/{exit} p' "$md"
+              echo
+              echo "An earlier draft, released afterwards. Built from \`$path\` at commit ${commit}."
+              echo
+              echo '| File | SHA-256 |'
+              echo '|---|---|'
+              echo "| \`$path\` | \`$(sha256sum "$md" | cut -d ' ' -f 1)\` |"
+              echo "| \`$(basename "$pdf")\` | \`$(sha256sum "$pdf" | cut -d ' ' -f 1)\` |"
+            } > notes.md
+            name=$(echo "$format" | tr '[:lower:]' '[:upper:]')
+            gh release create "$tag" "$pdf" --target "$commit" --latest=false \
               --title "$name decoder specification, draft $draft" --notes-file notes.md
           done

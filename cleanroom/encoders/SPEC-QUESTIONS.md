@@ -15,6 +15,12 @@ IC22). That makes EQ1 and EQ2 moot for the encoder: each says so below. Both are
 otherwise, because they are still open questions about the specification, and their observations
 still describe the package's data. EQ3 is unchanged.
 
+**Status, 2026-12-16.** LZ draft 0.10 and GLZ draft 0.7 answer all three questions: EQ1 in GLZ
+§6.2 and the note of §4.4, EQ2 in GLZ §8.1, EQ3 in LZ §7.1. Each question below ends with how it
+was answered and whether the answer agrees with what enc-py does. No answer changes what enc-py
+writes. One small point is left open, under EQ1: how an XXXA or A8 image counts against the
+window.
+
 ## EQ1. GLZ: how the window is counted (GLZ §6.2, §4.4)
 
 The package's README defines the encoder's `<window>` argument as "the window in pixels, as GLZ
@@ -53,6 +59,33 @@ any stream enc-py writes. The question stays open for the specification: §6.2 a
 §4.4 still leave it to the reader, and an encoder that copies from earlier images would need the
 answer.
 
+**Answered 2026-12-16, in GLZ draft 0.7 §6.2 and the note of §4.4.**
+
+1. An RGB16, RGB24, RGB32 or RGBA image counts $W \cdot H$ pixels, once, not once a pass. A
+   palette image counts $\lceil W/p \rceil \cdot p \cdot H$. IC13 (2026-12-12) agreed for the
+   four RGB types, and differed for a palette image whose width is not a multiple of $p$: it
+   counted $W \cdot H$. GLZ §8.5 notes this difference.
+2. The dictionary drops its oldest images, one at a time, while the images it keeps and the new
+   one together count more pixels than the window: so they may count exactly the window. IC13
+   agreed.
+3. An image that counts more than the window is an error in the reference encoder. IC13 differed:
+   it emptied the window, coded the image with $h = 0$, and let it join the window. No image of
+   the corpus counts more than its session's window, so the difference never showed. GLZ §8.5's
+   comparison names only the palette difference; this one may be worth adding there.
+4. If no image is left in the window, $h$ is 0, as for the first image of a session. IC13 agreed.
+
+Draft 0.7 also says how the reference counts an image given in segments of rows; enc-py takes
+whole images only.
+
+Agreement with enc-py now: none of this applies to `glzenc.py`, which keeps no window and writes
+$h = 0$ in every header (IC23, IC24). That is valid: GLZ §2.3 lets $h$ take any value, and GLZ
+§8.5 records it.
+
+Left open, and moot for enc-py: §6.2 does not say how an XXXA or A8 image (types 10 and 11)
+counts. The SPICE server never GLZ-encodes either type (§6.2, "Types"), but GLZ defines both, and
+an encoder that keeps a window and codes them would need the count. A reading consistent with the
+rest would be $W \cdot H$, one unit a pixel; this file does not assume it.
+
 ## EQ2. GLZ: what the `<encoder>` of a list line changes (GLZ §6.2, §8.1)
 
 The README's list gives each image the number of the session's encoder that codes it, and says
@@ -78,6 +111,15 @@ checked and otherwise unused (IC25). The observation above was made with the enc
 2026-12-12, which did copy from earlier images; the checks of 2026-12-15 make none. The question
 stays open for the specification, for an encoder that copies from earlier images.
 
+**Answered 2026-12-16, in GLZ draft 0.7 §8.1.** The number stands for the display channel an
+image came on (§6.2). No rule of §2–§5 depends on it; it matters only to the order in which a
+session's streams can arrive; and an encoder under test may ignore it. The six sessions with three
+encoders hold 140 copies from an image that another encoder coded.
+
+Agreement with enc-py: full. enc-py has always ignored the number beyond checking it (IC18, then
+IC25), and the encoder of 2026-12-12 copied from any earlier image of the same type whichever
+encoder coded it, which is what §8.1 says the corpus's own streams do. The question is closed.
+
 ## EQ3. LZ and GLZ: RGB16 bit 15, the informative notes and the manifests (LZ §4.1, §7.1; GLZ §3.1)
 
 LZ §4.1 (informative) says the reference encoder ignores bit 15 when it compares RGB16 pixels, so
@@ -99,3 +141,15 @@ purposes of the LZ corpus? And does LZ §7.1 describe how the RGB16 hashes were 
 
 Meanwhile (IC6): both encoders compare and carry all 16 bits of an RGB16 unit, so the RGB16
 output equals the input exactly; the checker's results do not depend on the answer.
+
+**Answered 2026-12-16, in LZ draft 0.10 §7.1.** Every RGB16 output in the LZ manifest equals its
+case's input, bit 15 included, and the four inputs named above are those whose pixels differ only
+in bit 15. In them the reference encoder made no copy that changed bit 15, so the manifest's
+hashes are the reference's outputs and also equal the inputs: they check that an encoder keeps
+bit 15. An encoder that ignores bit 15, as the reference does, still writes valid streams, but on
+those four inputs they may decode to RGB16 output that differs from the manifest, in bit 15 only.
+So the answer to the first question is: valid, but not a match for the corpus on those four cases.
+GLZ is unchanged: §8.1 computes the expected outputs from the input.
+
+Agreement with enc-py: full. Both encoders keep all 16 bits (IC6), so their RGB16 output equals
+the input and matches the manifest on every case, as the checks show. The question is closed.

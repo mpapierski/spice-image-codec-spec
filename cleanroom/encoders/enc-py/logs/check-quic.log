@@ -1,4 +1,4 @@
-# 2026-12-15 09:58:09 UTC on smaug (Linux x86_64, Python 3.12.3), in ~/enc-cleanroom
+# 2026-12-16 12:32:46 UTC on smaug (Linux x86_64, Python 3.12.3), in ~/enc-cleanroom
 # b0f5184999da0cebc5a22f26d1dc6d264461503758852a4a6ca7b588cfa03725  enc-py/quicenc.py
 $ python3 -B -I tools/enc_check.py quic --encoder "python3 -B -I enc-py/quicenc.py" --save work/fail-quic
 quic: 400 cases from /home/michal/enc-cleanroom/corpus/quic
@@ -27,5 +27,5 @@ decoder:   644/644 outputs match the manifest
 reference: 644/644 outputs match the manifest
 bytes:     863420 written for 3495221 of input
 PASS
-# elapsed 6.92 s
+# elapsed 6.65 s
 # exit status 0

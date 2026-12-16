@@ -4,8 +4,13 @@
 """lzenc: a naive encoder of SPICE LZ image streams.
 
 Written from "SPICE LZ image streams: decoder specification", draft 0.9
-(spec/lz-decoder-spec.md, cited below as "LZ §n"), and from nothing else.
-Implementation choices are numbered ICn and recorded in PROVENANCE.md.
+(SHA-256 cb91a47fdcd11888dde1a5502ff7ecc0d67a4f758ea6f151d55d1058086e206c),
+and from nothing else. It follows draft 0.10 (the repository's
+spec/lz-decoder-spec.md, ../../spec/ from the package; SHA-256
+d9031a7f5111a3a1d074fae21822fe5f17172e4644bcd7c330a91c667a052526; cited
+below as "LZ §n"), which is editorial: no rule changed, and every section
+cited here has the number it had in draft 0.9. Implementation choices are
+numbered ICn and recorded in PROVENANCE.md.
 
 A stream is a header (LZ §2) and one payload, or two for RGBA (LZ §4.5), of
 items (LZ §3): literal runs and matches. The encoder walks the units of a
@@ -80,7 +85,8 @@ def payload_units(type_value, raw):
         return [([raw[i:i + 1] for i in range(len(raw))], 1)]
     if type_value == 6:
         # RGB16: the 16-bit value v, stored little-endian in the raw rows
-        # (IC6), is carried as v >> 8 then v & 255.
+        # (IC6), is carried as v >> 8 then v & 255. All 16 bits are kept,
+        # bit 15 too, as the corpus's RGB16 outputs need (LZ §7.1).
         return [([bytes((raw[i + 1], raw[i])) for i in range(0, len(raw), 2)], 2)]
     if type_value == 7:
         # RGB24: B, G, R.

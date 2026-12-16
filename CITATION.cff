@@ -6,8 +6,8 @@ message: >-
   FastLZ format LZ's payload, and so GLZ's, is based on. LZ's method is that of Ziv and Lempel
   (1977).
 title: "SPICE image streams: decoder specifications for QUIC, LZ and GLZ"
-version: "QUIC 0.14, LZ 0.9, GLZ 0.6"
-date-released: 2026-12-11
+version: "QUIC 0.14, LZ 0.10, GLZ 0.7"
+date-released: 2026-12-16
 repository-code: "https://github.com/mpapierski/spice-image-codec-spec"
 repository-artifact: "https://github.com/mpapierski/spice-image-codec-spec/releases"
 authors:

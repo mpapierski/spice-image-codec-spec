@@ -4,8 +4,13 @@
 """glzenc: a naive encoder of SPICE GLZ image streams.
 
 Written from "SPICE GLZ image streams: decoder specification", draft 0.6
-(spec/glz-decoder-spec.md, cited below as "GLZ §n"), and from nothing else.
-Implementation choices are numbered ICn and recorded in PROVENANCE.md.
+(SHA-256 f8f96202af868b2043df72ac48ce185cb17e313f99f86614ca9a4d2e315347b3),
+and from nothing else. It follows draft 0.7 (the repository's
+spec/glz-decoder-spec.md, ../../spec/ from the package; SHA-256
+f7906fb335c7c28f0ecfc1afc3b9ed39f4ae85d15c3d9d3a140ea805b3d81082; cited
+below as "GLZ §n"), which is editorial: no rule changed, and every section
+cited here has the number it had in draft 0.6. Implementation choices are
+numbered ICn and recorded in PROVENANCE.md.
 
 A session (GLZ §4) is a sequence of images. The encoder gives the images the
 ids 0, 1, 2, ... in coding order (IC12) and writes for each image a stream
@@ -23,7 +28,8 @@ being coded (image distance D = 0, GLZ §3.4). The package README (Updates,
 independent claims are directed to a server that searches a dictionary of
 images already sent to the client and sends references to them in place of
 pixels; one of them is in force. Copying only within the image makes no such
-search. This is an engineering choice, not a legal opinion.
+search. This is an engineering choice, not a legal opinion. GLZ §8.5 and
+Annex B.2 of draft 0.7 record it.
 
 Command line:
 
@@ -90,7 +96,8 @@ def pass_units(type_value, raw):
         return [([raw[i:i + 1] for i in range(len(raw))], 2)]
     if type_value == 6:
         # RGB16: the 16-bit value v, stored little-endian in the raw rows
-        # (IC6), is carried as v >> 8 then v & 255.
+        # (IC6), is carried as v >> 8 then v & 255. All 16 bits are kept, so
+        # the output is the input, as GLZ §8.1 computes the expected outputs.
         return [([bytes((raw[i + 1], raw[i])) for i in range(0, len(raw), 2)], 1)]
     if type_value == 7:
         # RGB24: B, G, R.

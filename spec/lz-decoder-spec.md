@@ -1,6 +1,6 @@
 # SPICE LZ image streams: decoder specification
 
-Draft 0.9, 2026-12-11.
+Draft 0.10, 2026-12-16.
 
 **Editor.** Michał Papierski. The editor documents an existing format, and claims no rights in
 the format or in the algorithm it is based on.
@@ -35,6 +35,12 @@ Anthropic), under the editor's direction and review. The checks of §7 were run,
 | §4 Units and output | Complete. Every output type the reference offers, checked on the corpus (§7.1). |
 | §5 Use in SPICE, §6 Robustness | Complete. Checked against the reference on 151 013 edited streams and 200 000 fuzzed ones (§7.3). With SPICE's size limit applied (§2.5), every difference found is a stream the reference accepts and this specification rejects (§6.3). |
 | An independent decoder | Complete. `lz-py`, written in the clean room from this specification alone, decodes the corpus and agrees with the reference and with `tools/lz_decode.py` on every stream of §7.3 (§7.4). |
+| An independent encoder | Complete. `enc-py`'s `lzenc.py`, written in another clean room from draft 0.9 alone, codes every corpus input to a stream that the reference, `lz-py` and `tools/lz_decode.py` decode to the expected outputs (§7.4). |
+
+Changes from draft 0.9: Editorial only. No change to which streams are accepted or to their
+output. §7.1 says that every RGB16 output in the corpus equals its input, bit 15 included, and
+what that means for an encoder that ignores bit 15. This answers a question raised while writing
+an independent encoder, which §7.4 now records. §7.4 also says that `lz-py` follows this draft.
 
 Changes from draft 0.8: Editorial only. No change to which streams are accepted or to their
 output. The repository now keeps each format's corpus and clean-room package in a folder of its
@@ -463,6 +469,14 @@ reference's output for every output type the reference offers for the case: 649 
 output is stored as little-endian 16-bit values; XXXA output as 4-byte pixels whose first three
 bytes are 0.
 
+Every RGB16 output in the manifest equals its case's input, bit 15 included, although the
+reference encoder ignores bit 15 when it compares pixels (§4.1). Four inputs hold pixels that
+differ only in bit 15: `rgb16_noise_64x64`, `rgb16_mixed_64x64`, `rgb16_far_256x96` and
+`rgb16_mixed_256x96_bu`. In them, the reference encoder made no copy that changed bit 15. So these
+hashes also check that an encoder keeps bit 15. An encoder that ignores it, as the reference does,
+still writes valid streams, but on those four inputs they may decode to RGB16 output that differs
+from the manifest, in bit 15 only.
+
 ### 7.2 Spec-side decoder
 
 `tools/lz_decode.py`, written from this specification, decodes all 364 cases to all 649 manifest
@@ -538,8 +552,28 @@ rejection its code and offset. The log of that run is `corpus/lz/logs/codes.log`
 
 Its author raised five questions. Draft 0.8 answers four of them (§4.4, §5.1, §7.5); the fifth
 was about the names the folder gives the corpus and the tools, which are those above. None
-changes which streams are valid, and `lz-py` already does what draft 0.8 says. `lz-py`, its
-provenance, tests and logs, and the questions are in `cleanroom/lz/`.
+changes which streams are valid, and `lz-py` already does what draft 0.8 says. Drafts 0.9 and
+0.10 are editorial, so it follows them too. `lz-py`, its provenance, tests and logs, and the
+questions are in `cleanroom/lz/`.
+
+**An independent encoder.** `enc-py` is a set of naive encoders, in Python 3 with its standard
+library only, licensed MIT OR Apache-2.0. It was written in another clean room
+(`cleanroom/encoders/`), from draft 0.9 of this specification and the QUIC and GLZ specifications
+alone. Its folder held the corpus's inputs and manifest, but not the reference's streams; the
+reference driver, to decode only; and a copy of `lz-py`, to run. The specification's side
+checked the session's record of every command it ran against the folder's rules. `make enc-check`
+runs its `lzenc.py` on every case of §7.1:
+
+| Check | Result |
+|---|---|
+| Decoded by the reference, by `lz-py` and by `tools/lz_decode.py` | 364 cases: each decoder gives 649 of 649 outputs. |
+| What the streams use | Literal runs, 5 396 near and 169 far matches, 4 955 length extensions, and 1 929 matches that overlap their output. |
+| Against the reference encoder's streams | 142 of 364 are the same, byte for byte. In all, 657 184 bytes against 664 547. |
+
+Its implementer asked one question on this specification: whether the manifest's RGB16 outputs
+are the reference's, given §4.1's note on bit 15. §7.1 now answers it. `lzenc.py` keeps all 16
+bits, so the answer changes nothing in it. `enc-py` and the questions are in
+`cleanroom/encoders/`.
 
 ### 7.5 Command-line contract for decoders under test
 

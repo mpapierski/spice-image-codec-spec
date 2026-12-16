@@ -10,7 +10,7 @@ path = [
   "README.md", "spice-quic-notes.md", "spice-lz-notes.md", "spice-glz-notes.md", "CITATION.cff", "REUSE.toml",
   "SHA256SUMS", "spec/**", "corpus/**",
   "cleanroom/quic/README.md", "cleanroom/quic/SHA256SUMS", "cleanroom/quic/SPEC-QUESTIONS.md",
-  "cleanroom/quic/spec/**", "cleanroom/quic/corpus/**", "cleanroom/quic/traces/**",
+  "cleanroom/quic/corpus/**", "cleanroom/quic/traces/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Michał Papierski (editor)"
@@ -38,7 +38,7 @@ SPDX-License-Identifier = "MIT OR Apache-2.0"
 [[annotations]]
 path = [
   "cleanroom/lz/README.md", "cleanroom/lz/SHA256SUMS", "cleanroom/lz/SPEC-QUESTIONS.md",
-  "cleanroom/lz/spec/**", "cleanroom/lz/corpus/**",
+  "cleanroom/lz/corpus/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Michał Papierski (editor)"
@@ -67,7 +67,7 @@ SPDX-License-Identifier = "LGPL-2.1-or-later"
 [[annotations]]
 path = [
   "cleanroom/glz/README.md", "cleanroom/glz/SHA256SUMS", "cleanroom/glz/SPEC-QUESTIONS.md",
-  "cleanroom/glz/spec/**", "cleanroom/glz/corpus/**",
+  "cleanroom/glz/corpus/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Michał Papierski (editor)"
@@ -97,7 +97,7 @@ SPDX-License-Identifier = "LGPL-2.1-or-later"
 [[annotations]]
 path = [
   "cleanroom/encoders/README.md", "cleanroom/encoders/SHA256SUMS", "cleanroom/encoders/SPEC-QUESTIONS.md",
-  "cleanroom/encoders/spec/**", "cleanroom/encoders/corpus/**",
+  "cleanroom/encoders/corpus/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Michał Papierski (editor)"

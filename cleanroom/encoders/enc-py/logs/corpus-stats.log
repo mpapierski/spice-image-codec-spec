@@ -1,4 +1,4 @@
-# 2026-12-15 09:58:32 UTC on smaug (Linux x86_64, Python 3.12.3), in ~/enc-cleanroom/enc-py
+# 2026-12-16 12:33:09 UTC on smaug (Linux x86_64, Python 3.12.3), in ~/enc-cleanroom/enc-py
 $ python3 -B -I tests/corpus_stats.py
 == quic
 bytes written                                      863420

@@ -1,13 +1,13 @@
-Tue Dec 15 10:57:47 CET 2026
+Wed Dec 16 13:45:28 CET 2026
 python3 -B -m unittest discover -s tests -v   (macOS arm64, Python 3.15.3)
-b0f5184999da0cebc5a22f26d1dc6d264461503758852a4a6ca7b588cfa03725  quicenc.py
-badf6ee0120e9ea81f6c2e42980a80e558c459e24e1ad59fc56c5f0199fb2920  lzenc.py
-6653a4c9a123a2a7a726e10cdb39c5327170f05e3067615abc5b60f50f4e6674  glzenc.py
+954d857a88205fd4672dc76901bcc08142d503affcb563a830cead1490c0b3a4  quicenc.py
+ce6b839e22ffd43adc20bfe69106a82cd52995a51c70ba9f77615167ef53d294  lzenc.py
+8b66a107ea48fafc776d3849be4e1aadb3830b4ca64b549697c5aea9dcb8db4d  glzenc.py
 400891c909bfe085bd594805cb92a782a518a250c36fd35c50d75b63f732fb82  tests/common.py
 90cd49d6ba5b8f3c960cb7b5c005d4df6f6a20ca173566822f92190f19adb30f  tests/corpus_stats.py
 463d5404c542ae0cc671222a66edd456e6afe6ffc45c535e589cc19017d8551f  tests/specparse.py
-6c25d5eac21c2aa4ca30ae522200068ac3f38e5645d2f23be99f86c6bde84726  tests/test_glz.py
-a6803731a6c7661614f3637d79050661bc814042d3599649f0d559629b5c656c  tests/test_lz.py
+ba7c4705c416ab9a4d6d94330dd5053bc71a9d83cdf0caee4a4c4c53e0999b5c  tests/test_glz.py
+8f98a2442737cf22f7e26dea1014fb0fa4438f9438ef296d1fa997d8ee4de6a9  tests/test_lz.py
 77904dd614693c9c65077d36c5bfa66e78e448dad661c66b1a933098002be220  tests/test_quic.py
 test_decoders (test_glz.DecodeTest.test_decoders) ... ok
 test_forced_long_form (test_glz.DecodeTest.test_forced_long_form)
@@ -49,6 +49,6 @@ test_prefix_free (test_quic.TablesTest.test_prefix_free) ... ok
 test_top_rank (test_quic.TablesTest.test_top_rank) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 10.516s
+Ran 37 tests in 10.280s
 
 OK

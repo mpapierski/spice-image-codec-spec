@@ -1,6 +1,6 @@
 # SPICE GLZ image streams: decoder specification
 
-Draft 0.6, 2026-12-11.
+Draft 0.7, 2026-12-16.
 
 **Editor.** Michał Papierski. The editor documents an existing format, and claims no rights in
 the format or in the algorithm it is based on.
@@ -39,6 +39,16 @@ Annex B.2 summarises it, and Red Hat's patent promise for open-source software.
 | §5 Output | Complete. Every output pair checked on the corpus; the reference decodes only to RGB32 and RGBA, which agree (§8.1). |
 | §6 Use in SPICE, §7 Robustness | Complete. Checked against the reference on 307 222 edited sessions (§8.3): no stream that this specification accepts was decoded to a different output. |
 | An independent decoder | Written: glz-py, in a clean room from draft 0.2, and brought up to draft 0.3. It agrees with the spec-side decoder on every test of §8.3 and §8.5 (§8.5). |
+| An independent encoder | Written: enc-py's `glzenc.py`, in another clean room from draft 0.6. It copies only within each image (Annex B.2). The reference, glz-py and the spec-side decoder decode every session it codes from the corpus to the expected outputs (§8.5). |
+
+Changes from draft 0.6: Editorial only. No change to which streams are accepted or to their
+output. Two questions raised while writing an independent encoder are answered. §6.2 says how
+the reference encoder counts its window and when $h$ is 0, and §4.4's note agrees with it. §8.1
+says what the encoder numbers of the corpus's sessions stand for. §8.5 records the encoder, and
+says that glz-py follows this draft. Annex B.1 says that the parts of the LZ specification this
+one relies on also read the same in LZ draft 0.10, and cites LZ draft 0.6 by its release, now
+that the repository keeps earlier drafts only as releases. Annex B.2 says how the encoder stays
+clear of the claims it summarises.
 
 Changes from draft 0.5: Editorial only. No change to which streams are accepted or to their
 output. The repository now keeps each format's corpus and clean-room package in a folder of its
@@ -348,8 +358,9 @@ decoder MAY free their memory, and SHOULD do so. A decoder MUST keep every store
 least $R$, except under a retention limit (§4.6).
 
 > *Informative.* The encoder keeps a window of recent images and copies only from images in it.
-> When it codes image $j$, $h_j$ is $j$ minus the id of the oldest image in the window, or 0 if the
-> window had to be emptied. The window's oldest image only moves forward, so once image $m$ has
+> When it codes image $j$, $h_j$ is $j$ minus the id of the oldest image left in the window, or 0
+> if none is left: the window was empty, as before a session's first image, or had to be emptied
+> (§6.2). The window's oldest image only moves forward, so once image $m$ has
 > been coded, no later image copies from below $m - h_m$. Images arrive out of order when they come
 > on different display channels (§6.2), so an image with an id below $m$ may still be on its way;
 > once every id up to $m$ has arrived, none can be, and the bound is safe. The reference decoder
@@ -463,8 +474,16 @@ What the SPICE server [GLZ-ENC] and spice-gtk [GLZ-CLIENT] do:
   session, cleared when it connects.
 - **Window.** spice-gtk asks for a window of half the guest's video memory, within 12 to 64 MiB,
   divided by 4: 3 145 728 to 16 777 216 pixels. The server fails the init if the window is over
-  $2^{25}$ pixels. Before coding an image, the dictionary drops its oldest images until the window
-  holds the new one.
+  $2^{25}$ pixels. An image counts $W \cdot H$ pixels if it is RGB16, RGB24, RGB32 or RGBA (once,
+  not once a pass). A palette image counts $\lceil W/p \rceil \cdot p \cdot H$: the encoder codes
+  one when it is given one, although the server never gives it one. Before coding an image, the
+  dictionary drops its oldest images, one at a time, while the images it keeps and the new one
+  together count more pixels than the window. The new image then joins the window. Images of
+  every type count, although copies come only from images of the same type. If no image is left,
+  $h$ is 0 (§4.4), as it is for the first image of a session. An image that counts more than the
+  window is an error in the encoder. When the encoder is given an image in several segments of
+  rows, it counts each segment as its share of the image's pixels, rounded down, so the total it
+  compares can be a few pixels less than the sum of the images' counts.
 - **Ids.** The dictionary numbers images 0, 1, 2, … in coding order, across all channels that
   share it. After a migration the new server's dictionary continues from the last id.
 - **Types.** The server GLZ-encodes only RGB16, RGB24, RGB32 and RGBA bitmaps, and only if
@@ -589,7 +608,13 @@ Each case is a directory: for image $k$, `<k>.glz` (the stream), `<k>.raw` (the 
 rows in storage order; for the XXXA and A8 cases, the input of the case they were made from) and,
 for palette types, `<k>.pal` (32-bit little-endian entries). `manifest.json` lists for each case
 the arrival order and, for each image, its header fields and the SHA-256 of its output for each
-output type of §5.2 that the type has: 1 038 outputs. GLZ is lossless, so the expected outputs are
+output type of §5.2 that the type has: 1 038 outputs. For each image it also gives the number
+of the session's encoder that coded it: 0 when the session has one encoder, and 0 to 2 in the
+six cases with three. No rule of §2–§5 depends on that number. A stream names its image by id
+and its sources by image distance, and an image may copy from an image that another of the
+session's encoders coded: the six cases hold 140 such copies. The number stands for the display
+channel an image came on (§6.2). It matters only to the order in which a session's streams can
+arrive, and an encoder under test may ignore it. GLZ is lossless, so the expected outputs are
 computed from the encoder's input. The one exception is RGB16 input with bit 15 set at random,
 for which only the RGB32 output is listed (§3.1). RGB16 output is stored as little-endian 16-bit
 values.
@@ -778,7 +803,31 @@ implementer found that only `--base` departed (SQ6), and changed only the parsin
 line. It passes §8.1 and its own tests again, and the run of 200 000 sessions above, made again with
 it, gives the same counts, every stream agreeing (`corpus/glz/logs/codes-0.3.log`). The tests of
 §8.3 were not run again: they never pass `--base`, and nothing else changed. It also follows draft
-0.4, which answers SQ9 as glz-py had chosen, and drafts 0.5 and 0.6, which are editorial.
+0.4, which answers SQ9 as glz-py had chosen, and drafts 0.5 to 0.7, which are editorial.
+
+**An independent encoder.** enc-py is a set of naive encoders, in Python 3 with the standard
+library only, licensed MIT OR Apache-2.0. It was written in another clean room
+(`cleanroom/encoders/`), from draft 0.6 of this specification and the LZ and QUIC specifications
+alone. Its folder held the corpus's inputs and manifest, but not the reference's streams; the
+reference driver, to decode only; and a copy of glz-py, to run. The specification's side checked
+the session's record of every command it ran against the folder's rules.
+
+Its `glzenc.py` copies only within the image being coded ($D = 0$, §3.4), never from an earlier
+image, and writes $h = 0$ in every header. Annex B.2 says why. `make enc-check` codes every
+session of §8.1 in coding order, with base id 0:
+
+| Check | Result |
+|---|---|
+| Decoded by glz-py and by `tools/glz_decode.py` | 207 sessions, 754 streams: each decoder gives 1 038 of 1 038 outputs. |
+| Decoded by the reference | The 633 images it is compared on (§8.1): all match. |
+| What the streams use | 103 783 matches, all within the image: 103 730 in the form $F = 0$, 53 in $F = 1$, 4 of them with the byte $y$. No copy from another image. |
+| Against the reference encoder's streams | 64 of 754 are the same, byte for byte. In all, 554 862 bytes against 408 062, since the reference also copies from other images. |
+
+Its implementer asked two questions on this specification: how the window is counted, and what
+the encoder numbers of §8.1 change. §6.2 and §8.1 now answer them. In both, it had already chosen
+what this draft describes, except that it counted a palette image as $W \cdot H$ pixels. Since
+`glzenc.py` no longer keeps a window, neither answer changes it. enc-py and the questions are in
+`cleanroom/encoders/`.
 
 ---
 
@@ -804,7 +853,7 @@ do not credit FastLZ; the relation is in the structure.
 | Key | Work | Pinned |
 |---|---|---|
 | [LZ77] | Jacob Ziv and Abraham Lempel, "A universal algorithm for sequential data compression", *IEEE Transactions on Information Theory* 23(3), pp. 337–343, May 1977 | DOI `10.1109/TIT.1977.1055714` |
-| [LZ-SPEC] | *SPICE LZ image streams: decoder specification*, draft 0.6, this repository: the copy in `cleanroom/glz/spec/lz-decoder-spec.md`. Later drafts are in `spec/lz-decoder-spec.md`; in drafts 0.8 and 0.9, §2, §3 and §4.1–§4.3, the parts this specification relies on, read the same. | SHA-256 below |
+| [LZ-SPEC] | *SPICE LZ image streams: decoder specification*, draft 0.6, this repository's release `lz-draft-0.6`. The current draft is `spec/lz-decoder-spec.md`, and every draft is a release; in drafts 0.8 to 0.10, §2, §3 and §4.1–§4.3, the parts this specification relies on, read the same. | SHA-256 below |
 | [GLZ-ENC] | SPICE server, `https://gitlab.freedesktop.org/spice/spice.git`, commit `3c863c1ebdedd02959e35d34312347d78276d0c5` (2026-11-27): `server/glz-encoder.c`, `glz-encoder.h`, `glz-encoder-priv.h`, `glz-encoder-dict.c`, `glz-encoder-dict.h`, `glz-encode.tmpl.c`, `glz-encode-match.tmpl.c`; and, read for §6.2, `server/image-encoders.cpp`, `server/dcc.cpp` | SHA-256 below |
 | [GLZ-REF] | spice-gtk, `https://gitlab.freedesktop.org/spice/spice-gtk.git`, commit `3d626aa11f47cc62740a83fc3310dbb88e296189` (2026-12-04): `src/decode-glz.c`, `src/decode-glz-tmpl.c`, `src/decode.h` | SHA-256 below |
 | [GLZ-CLIENT] | spice-gtk, as [GLZ-REF]: `src/channel-display.c`, `src/spice-session.c`; and spice-common, commit `242a9d5148380758d613139873ab69d8a238166e`: `common/canvas_base.c` | SHA-256 below |
@@ -819,7 +868,7 @@ or hashed here, and none of this specification is taken from it.
 
 | File | Git blob | SHA-256 |
 |---|---|---|
-| `cleanroom/glz/spec/lz-decoder-spec.md` (LZ draft 0.6) | — | `2acc87281c05560475ac8705c55b136647ed14eeb2e9ecfa2d2483f1026c63fc` |
+| LZ draft 0.6, release `lz-draft-0.6` | — | `2acc87281c05560475ac8705c55b136647ed14eeb2e9ecfa2d2483f1026c63fc` |
 | server `glz-encoder.c` | `4309daea611c3ac420da6fb24468cd95abbddbbc` | `0a48e42f4ae3a2c5f7c44f9dbd03f0f3a99bdd3ac4909af74f6f19937d05a38f` |
 | server `glz-encoder.h` | `d7c2181c82e98bb17fe0aa87b6ad3e3c9b7748ec` | `b218bb0c0cb2b350fdffb44e57d97ec6fd85b2e56baad068ef514d5f0e85729e` |
 | server `glz-encoder-priv.h` | `7757f232ced237d9d9c7ef08b6452e1a6063acdb` | `f7825283ca5119e5bf0614af01ae3bae744070b7c2b73f78db6836d97e0db360` |
@@ -857,6 +906,10 @@ and a length. Every independent claim of both patents is directed to the server 
 searches the dictionary and sends the references. The claims that describe the client, the side
 this specification covers, depend on those server-side claims. Whether a decoder alone could fall
 within any claim, directly or otherwise, is a legal question this document does not answer.
+
+The independent encoder of §8.5 makes no such search. It copies only within the image being
+coded, never from an earlier image, so its streams hold no references to images sent before. This
+is an engineering choice to stay clear of what the claims describe, not a legal opinion.
 
 Red Hat's patent promise [RH-PROMISE] says that Red Hat will not enforce its patents against
 software distributed under a licence approved by the Open Source Initiative or the Free Software

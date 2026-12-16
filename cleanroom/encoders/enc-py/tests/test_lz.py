@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # Copyright (c) 2026 The enc-py authors
-"""Tests of lzenc, from the LZ specification (draft 0.9)."""
+"""Tests of lzenc, from the LZ specification (draft 0.9; they follow draft
+0.10, which is editorial)."""
 
 import os
 import random

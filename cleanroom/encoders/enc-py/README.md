@@ -5,6 +5,14 @@ the QUIC (draft 0.14), LZ (draft 0.9) and GLZ (draft 0.6) image streams used by 
 nothing else. Each writes, for every input, a stream its specification says is valid and that
 decodes to that input.
 
+They follow the current drafts: QUIC 0.14, LZ 0.10 and GLZ 0.7, in the repository's `spec/`,
+which the package reaches as `../../spec/` (rule 1 of the package's `README.md`; its "Contents"
+gives their SHA-256, and `PROVENANCE.md` those of the drafts enc-py was written from). LZ 0.10
+and GLZ 0.7, of 2026-12-16, are editorial: they answer the implementer's questions
+(`SPEC-QUESTIONS.md`) and record enc-py's results (LZ §7.4, GLZ §8.5). No rule changed, and every
+section enc-py cites has the number it had in the drafts it was written from. None of the answers
+changes what enc-py writes (`PROVENANCE.md`).
+
 They are deliberately naive: each is one file that a reader can check against its specification
 section by section, and every decision cites a section or a numbered implementation choice
 (`PROVENANCE.md`). Speed and compression ratio are not goals.
@@ -25,9 +33,9 @@ the package README's update of 2026-12-15 (`PROVENANCE.md`, IC22).
 
 | File | Format | Specification |
 |---|---|---|
-| `quicenc.py` | QUIC: one image, entropy-coded with an adaptive model, runs | `spec/quic-decoder-spec.md` |
-| `lzenc.py` | LZ: one image, literal runs and copies within it | `spec/lz-decoder-spec.md` |
-| `glzenc.py` | GLZ: a session of images, each coded alone with literal runs and copies within it | `spec/glz-decoder-spec.md` |
+| `quicenc.py` | QUIC: one image, entropy-coded with an adaptive model, runs | `../../spec/quic-decoder-spec.md` |
+| `lzenc.py` | LZ: one image, literal runs and copies within it | `../../spec/lz-decoder-spec.md` |
+| `glzenc.py` | GLZ: a session of images, each coded alone with literal runs and copies within it | `../../spec/glz-decoder-spec.md` |
 
 ## Commands
 

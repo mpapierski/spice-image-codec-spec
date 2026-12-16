@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # Copyright (c) 2026 The enc-py authors
-"""Tests of glzenc, from the GLZ specification (draft 0.6).
+"""Tests of glzenc, from the GLZ specification (draft 0.6; they follow draft
+0.7, which is editorial).
 
 glzenc copies only within the image being coded (PROVENANCE IC22), so no
 test here assembles or expects a copy from another image, and the test-only

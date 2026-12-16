@@ -4,8 +4,10 @@
 """quicenc: a naive encoder of SPICE QUIC image streams.
 
 Written from "SPICE QUIC image streams: decoder specification", draft 0.14
-(spec/quic-decoder-spec.md, cited below as "QUIC §n"), and from nothing else.
-Implementation choices are numbered ICn and recorded in PROVENANCE.md.
+(the repository's spec/quic-decoder-spec.md, ../../spec/ from the package;
+SHA-256 43837e9b62bd60959630970afe7959afaa77904c213d8174d27d8cafd82c177c;
+cited below as "QUIC §n"), and from nothing else. Implementation choices are
+numbered ICn and recorded in PROVENANCE.md.
 
 The specification describes a decoder. A QUIC decoder takes no decision of
 its own: the model (QUIC §4, §5) and the pixel coding order (QUIC §6) say,

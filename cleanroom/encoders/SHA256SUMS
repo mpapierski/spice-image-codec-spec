@@ -1,4 +1,7 @@
-2361a5353602bdff702e184e1b51b43c334c468dc0c1ad6822fdc21d0e0fc352  README.md
+f7906fb335c7c28f0ecfc1afc3b9ed39f4ae85d15c3d9d3a140ea805b3d81082  ../../spec/glz-decoder-spec.md
+d9031a7f5111a3a1d074fae21822fe5f17172e4644bcd7c330a91c667a052526  ../../spec/lz-decoder-spec.md
+43837e9b62bd60959630970afe7959afaa77904c213d8174d27d8cafd82c177c  ../../spec/quic-decoder-spec.md
+a50edef87f17a68ff15c3224753bbfa57e01876911baa1ad1e48e585db585866  README.md
 ed3783e5bb2fd5732f490c78ee792e9115dafa3b38ee4986a3af0fe6b60316a9  bin/glzref
 5cddc0d0169612a8869b81bad5f0f8c59eb05f964e36558111f66561c47989ed  bin/glzref-linux-x86_64
 040ec615a89b66d0b17b14a2eb6a24cae52ce658e91ebe14916fecb4afb1d45e  bin/lzref
@@ -1811,7 +1814,4 @@ a944cc237a213bd5d527a4f56e31fbb5135ab77c54a49cc23ddc07188e0c1978  decoders/quic-
 08f833bfea9c543592cb2bc42cc8e0695a51409d1321df45b854ef2cbfc98886  decoders/quic-py/quicpy/layouts.py
 6daff5d48ca92a0380d24c42ca4525b3ce1f12c4556caaa3d30d272d3971f4fa  decoders/quic-py/quicpy/model.py
 e425f1764ff3c6d7ff0cd197edf6d0dc5b3bc7b563b610fb08f5c3ce262fe3ef  decoders/quic-py/quicpy/schedule.py
-f8f96202af868b2043df72ac48ce185cb17e313f99f86614ca9a4d2e315347b3  spec/glz-decoder-spec.md
-cb91a47fdcd11888dde1a5502ff7ecc0d67a4f758ea6f151d55d1058086e206c  spec/lz-decoder-spec.md
-43837e9b62bd60959630970afe7959afaa77904c213d8174d27d8cafd82c177c  spec/quic-decoder-spec.md
 bb877f6a7bd36ac84aabc9de4bcb5574ed46e125373cd327350a01c6b6ec3e97  tools/enc_check.py
