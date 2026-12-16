@@ -24,6 +24,7 @@ specification alone, and in one more clean room, a naive encoder for each of the
 | [spice-lz-notes.md](spice-lz-notes.md) | Analysis notes for SPICE's LZ codec: milestones, the format as read, and findings. | Reference side only. |
 | [spice-glz-notes.md](spice-glz-notes.md) | Analysis notes for SPICE's GLZ codec: sources, the format as read, the decisions for the spec, and milestones. | Reference side only. Not for a clean-room implementer. |
 | [research/tabrand/](research/tabrand/README.md) | How the `tabrand_chaos` table was made: the statistics, the construction model and the generator searches of notes §1, with the programs and logs to rerun them. | Reference side. Nothing in it is needed to implement a decoder. |
+| [AGENTS.md](AGENTS.md) | Rules for agents, and anyone else, changing the repository: every change to a specification is a new draft, which the workflow releases, and the clean-room packages are left alone. | Everyone but the clean-room implementers. |
 | `SHA256SUMS`, and each package's own | `SHA256SUMS`: SHA-256 of every project file, the three decoders, the encoders and their `SPEC-QUESTIONS.md` included. `cleanroom/quic/SHA256SUMS`, `cleanroom/lz/SHA256SUMS`, `cleanroom/glz/SHA256SUMS` and `cleanroom/encoders/SHA256SUMS`: each package as handed to its implementer, without the code written in it and the questions. Each decoder, and enc-py, pins the hash of its package's list, so the packages stay frozen. | Everyone. |
 
 The milestone status is at the top of the notes.
@@ -244,7 +245,7 @@ move changed no file in a package, so every hash above still holds.
 After you change a file the project list covers, regenerate it with `make sums`, or by hand:
 
 ```bash
-find Makefile .gitignore .gitattributes .github README.md REUSE.toml CITATION.cff LICENSES spice-quic-notes.md spice-lz-notes.md spice-glz-notes.md spec corpus tools harness research cleanroom/quic/SHA256SUMS cleanroom/quic/SPEC-QUESTIONS.md cleanroom/quic/quic-py cleanroom/lz/SHA256SUMS cleanroom/lz/SPEC-QUESTIONS.md cleanroom/lz/lz-py cleanroom/glz/SHA256SUMS cleanroom/glz/SPEC-QUESTIONS.md cleanroom/glz/glz-py cleanroom/encoders/SHA256SUMS cleanroom/encoders/SPEC-QUESTIONS.md cleanroom/encoders/enc-py -type f ! -name .DS_Store ! -path '*/__pycache__/*' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS
+find Makefile .gitignore .gitattributes .github README.md AGENTS.md REUSE.toml CITATION.cff LICENSES spice-quic-notes.md spice-lz-notes.md spice-glz-notes.md spec corpus tools harness research cleanroom/quic/SHA256SUMS cleanroom/quic/SPEC-QUESTIONS.md cleanroom/quic/quic-py cleanroom/lz/SHA256SUMS cleanroom/lz/SPEC-QUESTIONS.md cleanroom/lz/lz-py cleanroom/glz/SHA256SUMS cleanroom/glz/SPEC-QUESTIONS.md cleanroom/glz/glz-py cleanroom/encoders/SHA256SUMS cleanroom/encoders/SPEC-QUESTIONS.md cleanroom/encoders/enc-py -type f ! -name .DS_Store ! -path '*/__pycache__/*' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS
 ```
 
 If a package ever has to change, regenerate its list first, without the code written in it, its

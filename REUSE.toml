@@ -7,7 +7,7 @@ version = 1
 # credited (its "Editor and credits" section).
 [[annotations]]
 path = [
-  "README.md", "spice-quic-notes.md", "spice-lz-notes.md", "spice-glz-notes.md", "CITATION.cff", "REUSE.toml",
+  "README.md", "AGENTS.md", "spice-quic-notes.md", "spice-lz-notes.md", "spice-glz-notes.md", "CITATION.cff", "REUSE.toml",
   "SHA256SUMS", "spec/**", "corpus/**",
   "cleanroom/quic/README.md", "cleanroom/quic/SHA256SUMS", "cleanroom/quic/SPEC-QUESTIONS.md",
   "cleanroom/quic/corpus/**", "cleanroom/quic/traces/**",

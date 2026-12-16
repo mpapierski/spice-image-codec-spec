@@ -50,7 +50,7 @@ CLEANROOM_PINS := quic:581567c4c3f1d42e6428264f9fbd6466d4ecefa9cf56c65ed93a3fc3c
 	lz:48791500607997710f9a8f3d0f549dec6a8ee7782eedd84169ac843362653bd9 \
 	glz:033821844cd795d318ff4586e45c5dd2caedc370ec0401fa5c0ba531e9b89ca4 \
 	encoders:a8609f946c83d932ee52c8739b8e2df94fcedfae6734bf0430c5a8275b3d6092
-HASHED := Makefile .gitignore .gitattributes .github README.md REUSE.toml CITATION.cff LICENSES spice-quic-notes.md spice-lz-notes.md spice-glz-notes.md spec corpus tools \
+HASHED := Makefile .gitignore .gitattributes .github README.md AGENTS.md REUSE.toml CITATION.cff LICENSES spice-quic-notes.md spice-lz-notes.md spice-glz-notes.md spec corpus tools \
 	harness research cleanroom/quic/SHA256SUMS cleanroom/quic/SPEC-QUESTIONS.md cleanroom/quic/quic-py \
 	cleanroom/lz/SHA256SUMS cleanroom/lz/SPEC-QUESTIONS.md cleanroom/lz/lz-py \
 	cleanroom/glz/SHA256SUMS cleanroom/glz/SPEC-QUESTIONS.md cleanroom/glz/glz-py \
