@@ -101,6 +101,8 @@ jobs:
   # Releases earlier drafts, which are no longer in spec/, from the commit where each one's source
   # is kept. Run by hand: workflow_dispatch with the backfill input. Each gets the same release as a
   # current draft, built from its source with today's Makefile, and is not marked as the latest.
+  # Push each draft's tag first (git tag <format>-draft-<n> <commit>; git push origin <tag>): the
+  # workflow's token may not create a tag at a commit whose workflow files differ from main's.
   backfill:
     if: github.event_name == 'workflow_dispatch' && inputs.backfill != ''
     runs-on: ubuntu-24.04
@@ -143,6 +145,10 @@ jobs:
               echo "$tag: already released"
               continue
             fi
+            git rev-parse -q --verify "refs/tags/${tag}" > /dev/null \
+              || { echo "$tag: no such tag: push it first, at ${commit}"; exit 1; }
+            test "$(git rev-parse "refs/tags/${tag}^{commit}")" = "$commit" \
+              || { echo "$tag: the tag is not at ${commit}"; exit 1; }
             make "build/${format}-decoder-spec.pdf" MONOFONT='DejaVu Sans Mono'
             pdf="build/${format}-decoder-spec-draft-${draft}.pdf"
             cp "build/${format}-decoder-spec.pdf" "$pdf"
@@ -157,6 +163,6 @@ jobs:
               echo "| \`$(basename "$pdf")\` | \`$(sha256sum "$pdf" | cut -d ' ' -f 1)\` |"
             } > notes.md
             name=$(echo "$format" | tr '[:lower:]' '[:upper:]')
-            gh release create "$tag" "$pdf" --target "$commit" --latest=false \
+            gh release create "$tag" "$pdf" --verify-tag --latest=false \
               --title "$name decoder specification, draft $draft" --notes-file notes.md
           done

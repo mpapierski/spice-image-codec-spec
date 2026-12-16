@@ -179,10 +179,11 @@ in `spec/`. Earlier drafts are releases, with their PDFs and the SHA-256 of thei
 draft that has been in `spec/` on `main`, and every draft a clean-room package names. A release's
 source is in the commit it points at. Drafts between those, such as QUIC 0.9 to 0.13, were
 written before the repository existed and are not in it. Drafts that were never in `spec/` on `main`
-were released afterwards, from the clean-room package that held them (the workflow's `backfill`
-input). The clean-room packages name the drafts their implementers were given, by SHA-256, and
-hold no copies; `make verify` matches those names with this table. Add a row whenever a draft
-leaves `spec/` and a package or a record names it.
+were released afterwards, from the clean-room package that held them: push the draft's tag at
+that commit, then run the workflow with its `backfill` input. The clean-room packages name the
+drafts their implementers were given, by SHA-256, and hold no copies; `make verify` matches those
+names with this table. Add a row whenever a draft leaves `spec/` and a package or a record names
+it.
 
 | Release | SHA-256 of the Markdown source | Named by |
 |---|---|---|
