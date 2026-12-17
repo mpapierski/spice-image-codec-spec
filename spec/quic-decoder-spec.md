@@ -1,6 +1,6 @@
 # SPICE QUIC image streams: decoder specification
 
-Draft 0.14, 2026-12-11.
+Draft 0.15, 2026-12-17.
 
 **Editor.** Michał Papierski. The editor documents an existing format, and claims no rights in
 the format, in the algorithm it is based on, or in the values of Annex A.
@@ -36,6 +36,16 @@ claims of the patents it found; it is not a freedom-to-operate opinion.
 | §4 Model, §5 Coding states and update schedule, §6 Pixel coding order | Complete. A decoder written from §1–§6 reproduces the reference's trace and output for every corpus case (§8.4). |
 | §7 Robustness | Complete. Checked against the reference on edited corpus streams (§8.5). |
 | §1–§7 as a whole | Sufficient. A clean-room decoder written from draft 0.5 alone passes every check of §8.1–§8.5, and again when brought up to draft 0.8 (§8.6). |
+
+Changes from draft 0.14: No change to which streams are accepted or to their output. This answers
+questions raised while writing another independent decoder:
+
+- §8.7 is new. It gives the command-line contract for decoders under test, which §8.5 left to the
+  help text of `tools/quic_fuzz.py`. It is the contract that tool and quic-py already use. A usage
+  or I/O error exits with status 2, not 4 as in the LZ and GLZ specifications.
+- §2.3, §6.4 and §7.1 now say that the order of the checks is not specified: of the header
+  conditions, a size limit, `too-short` and an error in the request. So which a decoder reports
+  when several apply is not specified either.
 
 Changes from draft 0.13: Editorial only. No change to which streams are accepted or to their
 output. The repository now keeps each format's corpus and clean-room package in a folder of its
@@ -207,6 +217,9 @@ A decoder MUST reject the stream if any of the following holds:
 4. $\mathit{type}$ is not in $1 \ldots 5$.
 5. $\mathit{width} \le 0$ or $\mathit{height} \le 0$, with each field read as a two's-complement
    signed 32-bit integer. Values of $2^{31}$ and above are therefore invalid.
+
+The order of this list does not say which condition a decoder reports when several hold; §7.1
+leaves that open.
 
 > *Informative.* The rules follow from the format: a stream must hold its header and the
 > look-ahead word (§2.5), identify itself as QUIC version 0 of a known type, and describe an image
@@ -737,6 +750,12 @@ If a caller asks for a layout that the decoder does not offer for the stream's t
 error in the request, not a rejection of the stream. None of the codes of §7.1 applies, and the
 same stream decoded to an offered layout is valid.
 
+A decoder reports an error in the request without writing output. When it checks the request is
+not specified: before or after the header (§2.3), a size limit or `too-short` (§7.4), even after
+the payload. So when the stream also meets a condition of §7.1, or a limit, a decoder may report
+either. The tools of §8 ask only for layouts that a decoder must offer (§8.1), so they never meet
+this case.
+
 > *Informative.* The reference library offers these output layouts, which are those of §8.1:
 >
 > - GRAY as GRAY only.
@@ -781,7 +800,9 @@ MUST NOT reject a stream for any other reason. In particular, none of the follow
 - any pixel values at all.
 
 The conditions can be checked in any order. A stream that meets any of them is invalid as a whole,
-and which condition a decoder reports when several hold is not specified.
+and which condition a decoder reports when several hold is not specified. The same holds for a
+refusal under a size limit and for the early rejection `too-short` (§7.4), as far as the header
+fields they use are valid: `too-large` needs a valid size, and `too-short` a valid size and type.
 
 > *Informative.*
 >
@@ -1089,12 +1110,8 @@ differs.
 - with `quic_decode.py --compat`, which applies the two behaviours of §7.3 instead of rejecting.
 
 With `--decoder <command>`, another decoder takes the place of strict, so the same checks apply
-to it. The tool's help text gives the command-line contract: exit status 0 with the decoded
-image, 1 with a reason code and bit position for a rejected stream, and 2 when the decoder
-refuses the request (an `<as-type>` it does not offer, §6.4, a resource limit, §7.4, or a usage
-or I/O error). The tool asks only for the stream's own layout or one the manifest lists, and sets
-no limit, so it counts status 2, like any other status, as a crash. `quic_fuzz.py corpus --decoder
-<command>` checks such a decoder against every hash in the manifest (§8.1).
+to it. §8.7 gives the command line it is run with. `quic_fuzz.py corpus --decoder <command>`
+checks such a decoder against every hash in the manifest (§8.1).
 
 Each stream gets one verdict:
 
@@ -1241,6 +1258,48 @@ again: §8.1, §8.2 and §6.4 on macOS (arm64), and the §8.5 probes and 200 000
 on Linux x86_64 (Ubuntu 24.04, Python 3.12.3) against a Linux build of the reference from the
 same source revision. Every count was the same as with draft 0.5. The Linux build is pinned in
 the clean-room package; it reproduces all 400 traces and 644 layout hashes.
+
+### 8.7 Command-line contract for decoders under test
+
+The tools of §8 run a decoder under test as
+
+```
+<decoder> <in.quic> <out.raw> [<as-type>]
+```
+
+where `<decoder>` is the command the tool is given, which may end in a subcommand, such as
+`quicdec decode`.
+
+- `<as-type>` is the output layout: `gray`, `rgb16`, `rgb24`, `rgb32` or `rgba`, the layouts of
+  §8.1 in lower case, as the manifest names them. Omitted, it is the stream's own type. The tools
+  of §8 write these names exactly, and only those the manifest lists for the stream. How a
+  decoder reads other spellings is its own choice; a name it does not take is an error in the
+  request.
+- `<out.raw>` receives the image in the layout of §8.1: rows top row first, tightly packed, RGB16
+  as little-endian 16-bit values with bit 15 = 0, and RGB32 with X = 0.
+- Exit status:
+  - 0: the stream is valid, and `<out.raw>` holds its image.
+  - 1: the stream is rejected. Standard error holds the line `reject <code> <position>`: a code
+    of §7.1, or `too-short` (§7.4), and the bit position of §7.2, in decimal. `<out.raw>` may be
+    missing or partly written (§7.2).
+  - 2: the decoder refuses the request: an `<as-type>` it does not offer for the stream's type
+    (§6.4), or a usage or I/O error. It writes no output.
+  - Any other status, or death by a signal, is a failure of the decoder.
+- A refusal under a size limit (§7.4) is reported either as `reject too-large 96` with status 1,
+  or with status 2. The tools of §8 set no limit and count status 2 as a failure. So a decoder run
+  by them reports its limit with status 1, or applies none on its command line.
+- Standard error may hold other lines; the tools read only the `reject` line. They do not read
+  standard output.
+
+> *Informative.* The LZ and GLZ specifications define contracts in the same style, but with
+> status 4 for a usage or I/O error. This one is older, and keeps the 2 that the tools of §8 and
+> quic-py use.
+>
+> The reference driver `quicref decode` takes the same arguments, but reports no reason codes. It
+> exits 1 when the library returns an error, which covers some rejected streams and a layout not
+> offered; 2 when the library stops on a fatal error, such as a truncated stream; 3 when an
+> assertion fails; and 4 for a usage or I/O error. It uses only the whole 32-bit words of its
+> input.
 
 ---
 

@@ -1,6 +1,6 @@
 # SPICE GLZ image streams: decoder specification
 
-Draft 0.7, 2026-12-16.
+Draft 0.8, 2026-12-17.
 
 **Editor.** Michał Papierski. The editor documents an existing format, and claims no rights in
 the format or in the algorithm it is based on.
@@ -40,6 +40,18 @@ Annex B.2 summarises it, and Red Hat's patent promise for open-source software.
 | §6 Use in SPICE, §7 Robustness | Complete. Checked against the reference on 307 222 edited sessions (§8.3): no stream that this specification accepts was decoded to a different output. |
 | An independent decoder | Written: glz-py, in a clean room from draft 0.2, and brought up to draft 0.3. It agrees with the spec-side decoder on every test of §8.3 and §8.5 (§8.5). |
 | An independent encoder | Written: enc-py's `glzenc.py`, in another clean room from draft 0.6. It copies only within each image (Annex B.2). The reference, glz-py and the spec-side decoder decode every session it codes from the corpus to the expected outputs (§8.5). |
+
+Changes from draft 0.7: No change to which streams are accepted or to their output. This answers
+questions raised while writing another independent decoder:
+
+- §3.3 now says that a decoder reads all of a match's fields before the checks of §3.4 and §3.5.
+  So a byte that a field needs and that is missing makes the stream `truncated`, even when the
+  fields already read show that a check would fail. §7.4 gives the order of the checks within an
+  item. `tools/glz_decode.py` and glz-py already did both.
+- §5.2 no longer speaks of decoding XXXA into existing pixels. GLZ has no such decoding: every
+  output goes to a buffer the decoder creates, as §5.3 and §8.4 already assumed.
+- §8.4 says that the tools of §8 create `<out-dir>` before they run a decoder, and what a decoder
+  does when it is missing.
 
 Changes from draft 0.6: Editorial only. No change to which streams are accepted or to their
 output. Two questions raised while writing an independent encoder are answered. §6.2 says how
@@ -263,6 +275,10 @@ If $c \ge 32$, the item is a *match*. Its fields are read in this order:
    and $D = \sum_{i<k} x_i \ll 8i$; then, if $(b_2 \gg 5) \mathbin{\&} 1 = 1$, read one more byte
    $y$ and $o \mathrel{+}= y \ll 17$.
 
+A decoder reads all of these fields before it applies the checks of §3.4 or §3.5. A byte that a
+field needs and that is not present makes the stream truncated (§3.6), even when the fields
+already read show that a check would fail.
+
 The match length is $L = \ell + \beta$ (§3.1). $D$ is the *image distance*: 0 for a copy within
 this image (§3.4), more for a copy from image $\mathit{id} - D$ (§3.5).
 
@@ -438,11 +454,13 @@ also given the image's palette. The output pairs are LZ's [LZ-SPEC, §4.3]:
 | RGB24 | RGB24 | B, G, R. |
 | RGB24, RGB32 | RGB32 | B, G, R, 0. |
 | RGBA | RGBA | B, G, R from the colour pass, then A from the alpha pass. |
-| XXXA | XXXA | 0, 0, 0, then the unit, in a buffer the decoder creates; decoding into existing pixels leaves their other three bytes as they are. |
+| XXXA | XXXA | 0, 0, 0, then the unit. |
 | A8 | A8 | The unit. |
 | A8 | RGB32 | 0, 0, 0, then the unit. |
 
-The output of an image depends only on its own units and its own palette.
+The output of an image depends only on its own units and its own palette. It always goes to a
+buffer the decoder creates: GLZ has no decoding into existing pixels. No carrier of §6.1 asks for
+it, and the reference decoder does not decode XXXA at all (§7.3, K4).
 
 ### 5.3 Errors in the request
 
@@ -585,6 +603,14 @@ A decoder SHOULD report each rejection with one of these codes and a byte offset
 | `window` | A retention limit the decoder applies (§4.6); a refusal | The item's control byte |
 | `trailing` | §3.6 | The first byte after the last pass |
 
+Within an item, the checks come in the order of §3:
+
+- A literal run is checked against $N$ before its units are read (§3.2). A run that passes $N$ is
+  `literal-past-end`, even if its units are cut short.
+- All of a match's fields are read before it is checked (§3.3). A match cut short is `truncated`.
+  A copy within the image is then checked for $d > n$, then $n + L > N$ (§3.4); a copy from
+  another image for $D$, then $n + L > N$ (§3.5), then the conditions of §4.3.
+
 ## 8. Conformance
 
 ### 8.1 Corpus
@@ -723,6 +749,10 @@ The tools of §8 run a decoder under test as
   written as `./--…`.
 - The decoder reads the list and every file it names before it decodes anything. If one cannot
   be read, it prints no status line and exits with status 4.
+- `<out-dir>` is a directory. The tools of §8 create it, empty, before they run the decoder. A
+  decoder MAY create it, and its parents, when it is missing. If it is missing and the decoder does
+  not create it, or cannot, the decoder prints no status line and exits with status 4, as for a
+  file it cannot read.
 - The output of the $k$-th line (from 0) goes to `<out-dir>/<k>.raw`: §5.2's output, rows in
   storage order. RGB16 output is little-endian 16-bit values; XXXA output is 4-byte pixels whose
   first three bytes are 0.
@@ -803,7 +833,9 @@ implementer found that only `--base` departed (SQ6), and changed only the parsin
 line. It passes §8.1 and its own tests again, and the run of 200 000 sessions above, made again with
 it, gives the same counts, every stream agreeing (`corpus/glz/logs/codes-0.3.log`). The tests of
 §8.3 were not run again: they never pass `--base`, and nothing else changed. It also follows draft
-0.4, which answers SQ9 as glz-py had chosen, and drafts 0.5 to 0.7, which are editorial.
+0.4, which answers SQ9 as glz-py had chosen; drafts 0.5 to 0.7, which are editorial; and draft
+0.8, which writes down what glz-py already does: it reads a match's fields before checking them,
+decodes into new buffers only, and creates `<out-dir>` when it is missing.
 
 **An independent encoder.** enc-py is a set of naive encoders, in Python 3 with the standard
 library only, licensed MIT OR Apache-2.0. It was written in another clean room
@@ -853,7 +885,7 @@ do not credit FastLZ; the relation is in the structure.
 | Key | Work | Pinned |
 |---|---|---|
 | [LZ77] | Jacob Ziv and Abraham Lempel, "A universal algorithm for sequential data compression", *IEEE Transactions on Information Theory* 23(3), pp. 337–343, May 1977 | DOI `10.1109/TIT.1977.1055714` |
-| [LZ-SPEC] | *SPICE LZ image streams: decoder specification*, draft 0.6, this repository's release `lz-draft-0.6`. The current draft is `spec/lz-decoder-spec.md`, and every draft is a release; in drafts 0.8 to 0.10, §2, §3 and §4.1–§4.3, the parts this specification relies on, read the same. | SHA-256 below |
+| [LZ-SPEC] | *SPICE LZ image streams: decoder specification*, draft 0.6, this repository's release `lz-draft-0.6`. The current draft is `spec/lz-decoder-spec.md`, and every draft is a release; in drafts 0.8 to 0.11, §2, §3 and §4.1–§4.3, the parts this specification relies on, read the same, except that draft 0.11 adds to §3.3 that a match's fields are read before they are checked, as §3.3 here says too. | SHA-256 below |
 | [GLZ-ENC] | SPICE server, `https://gitlab.freedesktop.org/spice/spice.git`, commit `3c863c1ebdedd02959e35d34312347d78276d0c5` (2026-11-27): `server/glz-encoder.c`, `glz-encoder.h`, `glz-encoder-priv.h`, `glz-encoder-dict.c`, `glz-encoder-dict.h`, `glz-encode.tmpl.c`, `glz-encode-match.tmpl.c`; and, read for §6.2, `server/image-encoders.cpp`, `server/dcc.cpp` | SHA-256 below |
 | [GLZ-REF] | spice-gtk, `https://gitlab.freedesktop.org/spice/spice-gtk.git`, commit `3d626aa11f47cc62740a83fc3310dbb88e296189` (2026-12-04): `src/decode-glz.c`, `src/decode-glz-tmpl.c`, `src/decode.h` | SHA-256 below |
 | [GLZ-CLIENT] | spice-gtk, as [GLZ-REF]: `src/channel-display.c`, `src/spice-session.c`; and spice-common, commit `242a9d5148380758d613139873ab69d8a238166e`: `common/canvas_base.c` | SHA-256 below |

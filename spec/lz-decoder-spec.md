@@ -1,6 +1,6 @@
 # SPICE LZ image streams: decoder specification
 
-Draft 0.10, 2026-12-16.
+Draft 0.11, 2026-12-17.
 
 **Editor.** Michał Papierski. The editor documents an existing format, and claims no rights in
 the format or in the algorithm it is based on.
@@ -36,6 +36,13 @@ Anthropic), under the editor's direction and review. The checks of §7 were run,
 | §5 Use in SPICE, §6 Robustness | Complete. Checked against the reference on 151 013 edited streams and 200 000 fuzzed ones (§7.3). With SPICE's size limit applied (§2.5), every difference found is a stream the reference accepts and this specification rejects (§6.3). |
 | An independent decoder | Complete. `lz-py`, written in the clean room from this specification alone, decodes the corpus and agrees with the reference and with `tools/lz_decode.py` on every stream of §7.3 (§7.4). |
 | An independent encoder | Complete. `enc-py`'s `lzenc.py`, written in another clean room from draft 0.9 alone, codes every corpus input to a stream that the reference, `lz-py` and `tools/lz_decode.py` decode to the expected outputs (§7.4). |
+
+Changes from draft 0.10: No change to which streams are accepted or to their output. §3.3 now
+says that a decoder reads all of a match's fields before it checks $d > n$ and $n + L > N$. So a
+byte that a field needs and that is missing makes the stream `truncated`, even when the fields
+already read show that a check would fail. §6.4 gives the order of the checks within an item.
+`tools/lz_decode.py` and `lz-py` already did both. This answers a question raised while writing
+another independent decoder.
 
 Changes from draft 0.9: Editorial only. No change to which streams are accepted or to their
 output. §7.1 says that every RGB16 output in the corpus equals its input, bit 15 included, and
@@ -257,6 +264,10 @@ If $c \ge 32$, the item is a match:
 4. The match length is $L = \ell - 1 + k$, where $k$ is the minimum match: 3 for 1-byte units,
    2 for RGB16, 1 for 3-byte units.
 
+The decoder reads all of these fields before it checks them. A byte that a field needs and that
+is not present makes the stream truncated (§3.4), even when the fields already read show that a
+check below would fail.
+
 The decoder MUST reject the stream if $d > n$ (the copy would start before the first unit), or if
 $n + L > N$. Otherwise it appends $L$ units, the $i$-th of which ($i = 0, 1, \ldots$) is a copy
 of unit $n - d + i$ of the list as it stands when that unit is appended. So a match may overlap
@@ -450,9 +461,15 @@ A decoder SHOULD report each rejection with one of these codes and a byte offset
 | `match-past-end` | §3.3, $n + L > N$ | The item's control byte |
 | `trailing` | §3.4 | The first byte after the last payload |
 
-When a match has both $d > n$ and $n + L > N$, the code is `match-before-start`. The codes and
-offsets let two decoders be compared on why they reject, not only on whether they do; the
-reference reports neither.
+Within an item, the checks come in the order of §3:
+
+- A literal run is checked against $N$ before its units are read (§3.2). A run that passes $N$ is
+  `literal-past-end`, even if its units are cut short.
+- All of a match's fields are read before it is checked (§3.3). A match cut short is `truncated`.
+  When a match has both $d > n$ and $n + L > N$, the code is `match-before-start`.
+
+The codes and offsets let two decoders be compared on why they reject, not only on whether they
+do; the reference reports neither.
 
 ## 7. Conformance
 
@@ -553,7 +570,8 @@ rejection its code and offset. The log of that run is `corpus/lz/logs/codes.log`
 Its author raised five questions. Draft 0.8 answers four of them (§4.4, §5.1, §7.5); the fifth
 was about the names the folder gives the corpus and the tools, which are those above. None
 changes which streams are valid, and `lz-py` already does what draft 0.8 says. Drafts 0.9 and
-0.10 are editorial, so it follows them too. `lz-py`, its provenance, tests and logs, and the
+0.10 are editorial, and draft 0.11 writes down the order of the checks that `lz-py` already
+follows (§3.3, §6.4), so it follows them too. `lz-py`, its provenance, tests and logs, and the
 questions are in `cleanroom/lz/`.
 
 **An independent encoder.** `enc-py` is a set of naive encoders, in Python 3 with its standard
